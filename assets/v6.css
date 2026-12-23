@@ -1,7 +1,7 @@
 /* Magy Production v6 — prima pagină: rig 3D, clienții pe tot ecranul, restul simplu. Se încarcă după site.css și v4.css.
    .motion (pus în <head>) = vizitatorul nu a cerut mișcare redusă și are WebGL. Fără el, pagina e statică și completă. */
 :root{--bg:#000;--fg:#f5f5f7;--dim:#a1a1a6;--card:#161617;--hair:#2c2c2e;--red:#ff453a;--ease:cubic-bezier(.16,1,.3,1);
-  --f:'Instrument Sans',system-ui,sans-serif;--ink:#000;--cream:#f5f5f7;--rec:#ff453a;--muted:#a1a1a6;--line:#1d1d1f;--pad:clamp(20px,4.4vw,72px)}
+  --f:'Instrument Sans','Instrument Rezerva',system-ui,sans-serif;--ink:#000;--cream:#f5f5f7;--rec:#ff453a;--muted:#a1a1a6;--line:#1d1d1f;--pad:clamp(20px,4.4vw,72px)}
 body.home{background:var(--bg);color:var(--fg);font-family:var(--f);overflow-x:clip}
 .home ::selection{background:var(--fg);color:#000}
 .home :focus-visible{outline:2px solid var(--fg);outline-offset:4px}
@@ -102,6 +102,7 @@ html:not(.motion) .reel-end{bottom:24px}
 .flash{position:absolute;inset:0;z-index:12;background:#fff;opacity:0;pointer-events:none}
 @media(max-aspect-ratio:1/1){
   .act .pic img,.act .pic video{width:300%;left:-100%;max-width:none}
+  @media(max-width:700px){.act .pic img,.act .pic video{width:100%;left:0}}   /* fișierele din /m/ au doar coloana din mijloc */
   .act h3{font-size:clamp(50px,17.5vw,150px);line-height:.92}
   .act[data-trio=bcs] h3{font-size:clamp(44px,15.2vw,130px)}
   .motion .tray{left:0;right:0}
@@ -160,6 +161,7 @@ html:not(.motion) .reel-end{bottom:24px}
 .home .chips button{font-family:var(--f);font-size:15px;letter-spacing:0;text-transform:none;border:0;background:var(--card);color:#d2d2d7;padding:11px 18px;transition:background .2s}
 .home .chips button:hover{background:#2a2a2c}
 .home .chips button.on{background:var(--fg);color:#000}
+.home a.phone,.home a.film{display:block;color:inherit;text-decoration:none}
 .home .phone .scr{border-radius:20px;box-shadow:none;transition:scale .5s var(--ease)}
 @media(hover:hover){.home .phones .phone:hover .scr{scale:1.02}}
 .home .phone .notch,.home .phone .meta{display:none}

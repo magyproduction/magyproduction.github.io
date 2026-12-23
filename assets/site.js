@@ -150,8 +150,8 @@ function initNav(){
   m.addEventListener("click", e => { if (e.target.closest("a")) toggle(false); });
   addEventListener("keydown", e => { if (e.key === "Escape") toggle(false); });
 }
-const NICHES_RO = [["/video-clinici/", "Video clinici"], ["/video-auto/", "Video auto"], ["/video-evenimente/", "Video evenimente"],
-                   ["/video-restaurante/", "Video restaurante"], ["/reels-branduri/", "Reels branduri"]];
+const NICHES_RO = [["/video-clinici/", "Video clinici"], ["/video-auto/", "Video auto"], ["/video-restaurante/", "Video restaurante"], ["/video-evenimente/", "Video evenimente"],
+                   ["/reels-branduri/", "Reels branduri"], ["/film-prezentare/", "Film de prezentare"], ["/editare-video/", "Editare video"]];
 const NICHES_EN = [["/personal/", "Personal site"]];
 
 /* ---------- LIGHTBOX ---------- */
@@ -159,12 +159,12 @@ let lb;
 function ensureLightbox(){
   if (lb) return lb;
   const el = document.createElement("div");
-  el.className = "lightbox";
+  el.className = "lightbox"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true");
   el.innerHTML = `<div class="lb-title"></div><button class="close" aria-label="${T.close}">✕</button>
     <div class="player"></div><div class="lb-cta"><a class="btn" href="#">${T.want}</a></div>`;
   document.body.appendChild(el);
   lb = { el, title: el.querySelector(".lb-title"), player: el.querySelector(".player"), cta: el.querySelector(".lb-cta a") };
-  const close = () => { el.classList.remove("open"); lb.player.innerHTML = ""; document.body.style.overflow = ""; };
+  const close = () => { el.classList.remove("open"); lb.player.innerHTML = ""; document.body.style.overflow = ""; if (lb.from && lb.from.isConnected) lb.from.focus({ preventScroll: true }); };
   el.querySelector(".close").onclick = close;
   el.onclick = e => { if (e.target === el) close(); };
   addEventListener("keydown", e => { if (e.key === "Escape" && el.classList.contains("open")) close(); });
@@ -182,7 +182,8 @@ function openVideo(v){
   const ref = v.slug ? "?ref=" + encodeURIComponent(v.slug) : "";
   L.cta.href = LANG === "en" ? "/en/" + ref + "#contact" : "/contact/" + ref;
   L.cta.parentElement.style.display = v.noCta ? "none" : "";
-  L.el.classList.add("open");
+  L.el.setAttribute("aria-label", tr(v.title)); L.from = document.activeElement;
+  L.el.classList.add("open"); L.el.querySelector(".close").focus({ preventScroll: true });
   document.body.style.overflow = "hidden";
 }
 
@@ -407,7 +408,7 @@ function initBrief(){
 function initTipLinks(){
   const form = document.querySelector("form.brief");
   if (!form) return;
-  document.querySelectorAll("[data-tip]").forEach(a => a.addEventListener("click", e => {
+  document.querySelectorAll('a[href^="#"][data-tip], button[data-tip]').forEach(a => a.addEventListener("click", e => {
     e.preventDefault();
     [...form.tip.options].forEach(o => { if (o.value === a.dataset.tip) form.tip.value = o.value; });
     const box = form.closest("section") || form;

@@ -8,10 +8,11 @@ const byId = id => M.VIDEOS.find(v => v.slug === id);
 /* montajul din spate: poza stă pe loc până pornește clipul, iar clipul merge doar cât e pe ecran */
 if (!calm) $$(".pic[data-src]").forEach(pic => {
   let v = null;
+  M.upright.addEventListener("change", () => { if (v){ const on = !v.paused; v.classList.remove("on"); v.src = M.upright.matches ? pic.dataset.m : pic.dataset.src; if (on) v.play().catch(() => {}); } });
   new IntersectionObserver(es => {
     if (es[es.length - 1].isIntersecting){
-      if (!v){ v = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.preload = "auto"; v.src = pic.dataset.src;
-        v.addEventListener("playing", () => v.classList.add("on")); $("img", pic).after(v); }
+      if (!v){ v = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.preload = "auto"; v.src = M.upright.matches ? pic.dataset.m : pic.dataset.src;
+        v.addEventListener("playing", () => v.classList.add("on")); $("picture", pic).after(v); }
       v.play().catch(() => {});
     } else if (v) v.pause();
   }, { threshold: .15 }).observe(pic);
@@ -25,6 +26,14 @@ if (hero) new IntersectionObserver(es => document.documentElement.classList.togg
 $$("[data-feed]").forEach(b => b.addEventListener("click", () => M.openFeed(b.dataset.feed.split(",").map(byId).filter(Boolean), 0)));
 /* numele scurte de pe cartonașe: pagina spune deja despre ce brand e vorba */
 $$("[data-caps]").forEach(s => { const c = s.dataset.caps.split("|"); $$(".phone .lab b", s).forEach((b, i) => { if (c[i]) b.textContent = c[i]; }); });
+
+/* culoarea: linia trece singură o dată, când ajunge pe ecran, apoi o mută omul */
+$$("[data-sweep]").forEach(el => {
+  const s = M.sweep(el, calm ? .5 : 0); if (calm) return;
+  new IntersectionObserver((es, io) => { if (!es.some(e => e.isIntersecting)) return; io.disconnect(); const t0 = performance.now(), D = 2600;
+    (function step(t){ const k = Math.min(1, Math.max(0, (t - t0) / D)); if (s.busy()) return; s.set(.6 * (1 - Math.pow(1 - k, 4))); if (k < 1) requestAnimationFrame(step); })(t0);
+  }, { threshold: .45 }).observe(el);
+});
 
 /* următorul brand: imaginea lui devine prima imagine a paginii următoare */
 const next = $(".next6"), lead = $(".lead .pic");

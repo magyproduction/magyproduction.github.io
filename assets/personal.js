@@ -11,7 +11,7 @@ else { gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileRe
 
 $$("[data-open]").forEach(b => { b.onclick = () => { const v = byId(b.dataset.open); v.wide ? M.openVideo(v) : M.openFeed([v], 0); }; });
 $$("video[data-auto]").forEach(v => { v.addEventListener("playing", () => v.classList.add("on"));
-  if (motion) new IntersectionObserver(es => { const e = es[es.length - 1]; if (e.isIntersecting && !v.src) v.src = v.dataset.auto; e.intersectionRatio > .5 ? v.play().catch(() => {}) : v.pause(); }, { threshold: [0, .5] }).observe(v); });
+  if (motion) new IntersectionObserver(es => { const e = es[es.length - 1]; if (e.isIntersecting && !v.src) v.src = M.upright.matches ? v.dataset.m : v.dataset.auto; e.intersectionRatio > .5 ? v.play().catch(() => {}) : v.pause(); }, { threshold: [0, .5] }).observe(v); });
 
 const wrap = $(".markwrap"), reel = $(".reel"), final = $(".final");
 if (!motion) return;                       // fără mișcare: coperta filmului și butonul „Vezi cu sunet”
@@ -25,7 +25,7 @@ const intro = $(".intro"), end = $(".reel-end"), drum = $(".words div"), canvas 
 let beat = 0;
 const fade = (el, show, dir) => { gsap.killTweensOf(el); if (show) gsap.fromTo(el, { autoAlpha: 0, y: 20 * dir }, { autoAlpha: 1, y: 0, duration: .55, delay: .15, ease: "power3.out" }); else gsap.to(el, { autoAlpha: 0, y: -12 * dir, duration: .2, ease: "power2.in" }); };
 function setBeat(n){
-  if (n === beat) return; const was = beat, dir = n > was ? 1 : -1; beat = n;
+  if (n === beat) return; const was = beat, dir = n > was ? 1 : -1; beat = n; if (n > 0 && n < 6 && reel.paused) reel.play().catch(() => {});
   if (n === 0) fade(intro, true, dir); else if (was === 0) fade(intro, false, dir);
   if (n === 5) fade(end, true, dir); else if (was === 5) fade(end, false, dir);
   gsap.to(drum, { yPercent: -20 * Math.min(n, 4), duration: .8, ease: "expo.inOut", overwrite: true }); immerse("film", n > 3);
@@ -59,7 +59,7 @@ const mount = k => { if (at !== k){ at = k; k === "final" ? $(".final-stage").pr
 const s = document.createElement("script"); s.src = "/assets/cam3d.js?v=6";
 s.onload = () => {
   api = MagyCam.mark({ canvas, video: reel, lite: Math.min(screen.width, screen.height) < 700 }); M.mark = api; html.classList.add("live"); apply();
-  new IntersectionObserver(es => { const vis = es[es.length - 1].isIntersecting; immerse("film", vis && beat > 3); if (vis){ mount("film"); reel.play().catch(() => {}); } else { reel.pause(); if (at === "film") api.stop(); } }).observe(wrap);
+  new IntersectionObserver(es => { const vis = es[es.length - 1].isIntersecting; immerse("film", vis && beat > 3); if (vis){ mount("film"); if (beat > 0) reel.play().catch(() => {}); } else { reel.pause(); if (at === "film") api.stop(); } }).observe(wrap);
   new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting) mount("final"); else if (at === "final") api.stop(); }, { rootMargin: "12% 0px" }).observe(final);
   ScrollTrigger.create({ trigger: final, start: "top 40%", end: "bottom 60%", onToggle: s => immerse("final", s.isActive) });
   ScrollTrigger.create({ trigger: "#culise", start: "top 40%", end: "bottom 60%", onToggle: s => immerse("bts", s.isActive) });
