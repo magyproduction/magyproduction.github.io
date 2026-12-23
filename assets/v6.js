@@ -7,8 +7,7 @@ const byId = id => M.VIDEOS.find(v => v.slug === id);
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const EN = (html.lang || "ro").startsWith("en");
 const canHover = matchMedia("(hover:hover) and (pointer:fine)").matches;
-const webgl = () => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } };
-const motion = html.classList.contains("motion") && window.gsap && window.ScrollTrigger && webgl();
+const motion = html.classList.contains("motion") && window.gsap && window.ScrollTrigger && M.gpu();
 if (!motion) html.classList.remove("motion");
 else { gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true }); }
 
@@ -17,9 +16,10 @@ const film = $(".rigwrap"), reel = $(".reel"), zone = { film: false, acts: false
 const immerse = (k, v) => { zone[k] = v; html.classList.toggle("immersed", zone.film || zone.acts || zone.final); };
 $("[data-play]").onclick = () => M.openVideo({ slug: "showreel", title: "Showreel 2026", cats: [], wide: true });
 const roll = () => reel.play().catch(() => {});       // showreelul se încarcă de la primul scroll, nu odată cu pagina
-if (!motion && !matchMedia("(prefers-reduced-motion: reduce)").matches) new IntersectionObserver(es => { es[es.length - 1].isIntersecting ? roll() : reel.pause(); }).observe(reel);
+if (!motion && !matchMedia("(prefers-reduced-motion: reduce)").matches) new IntersectionObserver(es => { es[es.length - 1].intersectionRatio > .1 ? roll() : reel.pause(); }, { threshold: [0, .12] }).observe(reel);
 
 if (motion){
+  M.lazyReel(reel);
   const says = $$(".says p"), intro = $(".intro"), end = $(".reel-end");
   const drum = $(".words div"), words = 3;                                         // cuvintele stau pe un tambur: nu se pot suprapune
 
@@ -83,12 +83,12 @@ if (motion){
 
   /* aceeași cameră în două locuri: planșa se mută unde e nevoie de ea */
   const mount = k => { if (at !== k){ at = k; k === "final" ? $(".final-stage").prepend(canvas) : $(".rig-still").after(canvas); api.resize(); apply(); } api.start(); };
-  const s = document.createElement("script"); s.src = "/assets/cam3d.js?v=6";
-  s.onload = () => {
+  const s = document.createElement("script"); s.src = "/assets/cam3d.js?v=7";
+  s.onload = async () => {
     const small = Math.min(screen.width, screen.height) < 700;
     const frames = ["flanco-detectivi", "autoklass-g63", "cueno-colectia", "vitium-asmr", "la-bradeanu-dinamo", "bcs-vopsitorie", "arbanit-meniu", "eclipsa-cocktail", "mooft"];
     api = MagyCam.init({ canvas, video: reel, lite: small, frames: frames.map(f => ({ src: `/assets/posters/${f}.webp`, a: 9 / 16 })) });
-    M.cam = api; html.classList.add("live"); apply();
+    await api.ready; M.cam = api; html.classList.add("live"); apply();
     new IntersectionObserver(es => { const vis = es[es.length - 1].isIntersecting; immerse("film", vis && beat > 0);
       vis ? (mount("film"), beat > 0 && roll()) : reel.pause(); if (!vis && at === "film") api.stop(); }).observe(film);
     new IntersectionObserver(es => { const vis = es[es.length - 1].isIntersecting; if (vis) mount("final"); else if (at === "final") api.stop(); }, { rootMargin: "12% 0px" }).observe(final);

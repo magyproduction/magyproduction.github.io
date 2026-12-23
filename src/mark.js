@@ -65,5 +65,7 @@ export function mark({ canvas, video, lite = false }){
     if (!dirty) return; dirty = false; pose(); renderer.render(scene, cam);
   }
   resize(); new ResizeObserver(resize).observe(canvas);
-  return { state, touch(){ dirty = true; }, resize, renderer, pointer(x, y){ ptx = x; pty = y; }, start(){ if (!on){ on = true; dirty = true; raf = requestAnimationFrame(frame); } }, stop(){ on = false; cancelAnimationFrame(raf); }, snap(){ pose(); renderer.render(scene, cam); } };
+  /* materialele se compilează înainte de primul cadru, fără să blocheze pagina */
+  const ready = Promise.race([renderer.compileAsync(scene, cam).catch(() => {}), new Promise(r => setTimeout(r, 4000))]);
+  return { state, ready, touch(){ dirty = true; }, resize, renderer, pointer(x, y){ ptx = x; pty = y; }, start(){ if (!on){ on = true; dirty = true; raf = requestAnimationFrame(frame); } }, stop(){ on = false; cancelAnimationFrame(raf); }, snap(){ pose(); renderer.render(scene, cam); } };
 }

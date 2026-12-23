@@ -102,7 +102,14 @@ function phoneCard(v, onOpen, big){
 }
 /* pe telefon în picioare montajele au doar coloana din mijloc: fișiere de 3-4 ori mai mici, în /videos/m/ */
 const upright = matchMedia("(max-width:700px) and (max-aspect-ratio:1/1)");
-Object.assign(M, { openFeed, phoneCard, upright });   // folosite și în v6.js
+/* camera 3D cere o placă video; desenată din procesor ar îngheța pagina, așa că acolo rămâne varianta fără mișcare */
+const gpu = () => { try { const gl = o => document.createElement("canvas").getContext("webgl2", o); let g = gl({ failIfMajorPerformanceCaveat: true });
+  if (!g && !navigator.userAgentData) g = gl(); if (!g) return false;                  // Chrome spune singur dacă desenează din procesor; la celelalte mă uit la numele plăcii
+  const x = g.getExtension("WEBGL_debug_renderer_info");
+  return !/swiftshader|llvmpipe|softpipe|basic render|software/i.test(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER) || ""); } catch { return false; } };
+/* filmul mare se descarcă de la primul gest, nu odată cu pagina */
+const lazyReel = v => { const go = () => { ["scroll", "pointerdown", "keydown"].forEach(e => removeEventListener(e, go)); v.preload = "auto"; }; ["scroll", "pointerdown", "keydown"].forEach(e => addEventListener(e, go, { passive: true })); };
+Object.assign(M, { openFeed, phoneCard, upright, gpu, lazyReel });   // folosite și în v6.js
 document.querySelectorAll("[data-phones]").forEach(strip => {
   const only = strip.dataset.phones ? strip.dataset.phones.split(",") : null;
   const chips = strip.dataset.chips ? document.getElementById(strip.dataset.chips) : null;

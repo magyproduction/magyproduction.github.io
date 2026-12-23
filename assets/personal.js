@@ -4,8 +4,7 @@ const M = window.Magy; if (!M) return;
 const html = document.documentElement;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const byId = id => M.VIDEOS.find(v => v.slug === id);
-const webgl = () => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } };
-const motion = html.classList.contains("motion") && window.gsap && window.ScrollTrigger && webgl();
+const motion = html.classList.contains("motion") && window.gsap && window.ScrollTrigger && M.gpu();
 if (!motion) html.classList.remove("motion");
 else { gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true }); }
 
@@ -31,6 +30,7 @@ function setBeat(n){
   gsap.to(drum, { yPercent: -20 * Math.min(n, 4), duration: .8, ease: "expo.inOut", overwrite: true }); immerse("film", n > 3);
 }
 
+M.lazyReel(reel);
 const TURN = Math.PI * 2, tall = () => innerHeight > innerWidth;
 const pose = {}, last = {}, open = { light: 0, ry: -1.5, dist: 26 }; let api = null, at = "film", tl, fin;
 const apply = () => { if (!api) return; Object.assign(api.state, { ry: 0, rx: 0, x: 0, y: 0, split: 0, play: 0, win: 0, dive: 0 }, at === "final" ? last : pose);
@@ -56,9 +56,9 @@ build();
 let mode = tall(); addEventListener("resize", () => { if (tall() !== mode){ mode = tall(); build(); ScrollTrigger.refresh(); } });
 
 const mount = k => { if (at !== k){ at = k; k === "final" ? $(".final-stage").prepend(canvas) : reel.before(canvas); api.resize(); apply(); } api.start(); };
-const s = document.createElement("script"); s.src = "/assets/cam3d.js?v=6";
-s.onload = () => {
-  api = MagyCam.mark({ canvas, video: reel, lite: Math.min(screen.width, screen.height) < 700 }); M.mark = api; html.classList.add("live"); apply();
+const s = document.createElement("script"); s.src = "/assets/cam3d.js?v=7";
+s.onload = async () => {
+  api = MagyCam.mark({ canvas, video: reel, lite: Math.min(screen.width, screen.height) < 700 }); await api.ready; M.mark = api; html.classList.add("live"); apply();
   new IntersectionObserver(es => { const vis = es[es.length - 1].isIntersecting; immerse("film", vis && beat > 3); if (vis){ mount("film"); if (beat > 0) reel.play().catch(() => {}); } else { reel.pause(); if (at === "film") api.stop(); } }).observe(wrap);
   new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting) mount("final"); else if (at === "final") api.stop(); }, { rootMargin: "12% 0px" }).observe(final);
   ScrollTrigger.create({ trigger: final, start: "top 40%", end: "bottom 60%", onToggle: s => immerse("final", s.isActive) });
