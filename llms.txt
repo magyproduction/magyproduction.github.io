@@ -3,8 +3,9 @@
 > Videograf în București, România. Filmare și editare video pentru branduri, clinici, showroom-uri auto, restaurante și evenimente: reels pentru social media, filme de prezentare, aftermovie, color grading. English: https://magyproduction.ro/en/
 
 - Site: https://magyproduction.ro/
-- Showreel și reels: https://magyproduction.ro/#reels
-- Proiecte pe client: https://magyproduction.ro/#clienti
+- Reels: https://magyproduction.ro/#reels
+- Filme: https://magyproduction.ro/#filme
+- Branduri: https://magyproduction.ro/#clienti
 - Contact și cerere ofertă: https://magyproduction.ro/contact/
 - Telefon / WhatsApp: +40 728 072 003
 - Email: contact@magyproduction.ro
@@ -20,7 +21,7 @@
 - [Video evenimente](https://magyproduction.ro/video-evenimente/): aftermovie, discursuri, clipuri scurte
 - Editare video și color grading (DaVinci Resolve) pe materialul clientului
 
-## Proiecte pe client
+## Branduri
 
 - [Flanco](https://magyproduction.ro/lucrari/flanco/): campanie Black Friday, 7 reels
 - [Autoklass](https://magyproduction.ro/lucrari/autoklass/): 13 reels pentru showroom-uri
@@ -31,4 +32,4 @@
 
 ## Despre
 
-Magy Production este un studio de videografie condus de un filmmaker și editor video (DaVinci Resolve), cu peste 100 de proiecte finalizate și 3000+ clipuri editate. Bazat în București, cu proiecte în toată România și în Europa.
+Magy Production este un videograf și editor video (DaVinci Resolve) din București, care filmează în toată România și în Europa.

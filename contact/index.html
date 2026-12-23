@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Contact — Magy Production | Videograf București</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -16,124 +16,90 @@
 <meta property="og:url" content="https://magyproduction.ro/contact/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://magyproduction.ro/assets/og-magy.jpg">
-<meta name="theme-color" content="#070707">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Instrument+Sans:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=7">
-<link rel="stylesheet" href="/assets/v4.css?v=7">
-<style>
-  main{padding:clamp(120px,20vh,190px) var(--pad) 10vh;position:relative;overflow:hidden}
-  main::before{
-    content:"";position:absolute;right:-10vw;top:-10vh;width:60vw;height:60vw;
-    background:radial-gradient(circle,rgba(16,185,129,.07) 0%,transparent 60%);pointer-events:none;
-  }
-  .contact-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(40px,6vw,100px);align-items:start}
-  @media(max-width:900px){.contact-grid{grid-template-columns:1fr}}
-  h1{font-size:clamp(52px,9vw,128px);margin:16px 0 22px}
-  .lead{color:#c9c4b4;font-size:clamp(15px,1.4vw,18px);line-height:1.65;max-width:44ch;margin-bottom:34px}
-  .row{
-    display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;
-    padding:26px 0;border-top:1px solid var(--line);text-decoration:none;
-    opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1);
-  }
-  .row.in{opacity:1;transform:translateY(0)}
-  .rows .row:last-child{border-bottom:1px solid var(--line)}
-  .row .label{font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--muted)}
-  .row .value{font-family:'Anton',sans-serif;font-size:clamp(20px,2.6vw,38px);text-transform:uppercase;letter-spacing:.02em;color:var(--cream);transition:color .25s;word-break:break-all}
-  .row .arrow{color:var(--emerald);display:inline-block;transition:transform .3s}
-  .row:hover .value{color:var(--emerald)}
-  .row:hover .arrow{transform:translate(8px,-5px)}
-  .form-box{background:var(--surface);border:1px solid #1c1c1c;border-radius:var(--radius);padding:clamp(22px,3vw,38px)}
-  .form-box h2{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(28px,3vw,40px);margin-bottom:8px}
-  .form-box > p{color:var(--muted);font-size:14px;line-height:1.6;margin-bottom:26px}
-  footer.mini{
-    display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
-    padding:22px var(--pad) 30px;border-top:1px solid var(--line);
-    font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#4e4b44;
-  }
-  footer.mini a{color:var(--muted);text-decoration:none}
-  footer.mini a:hover{color:var(--cream)}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/v4.css?v=8">
+<link rel="stylesheet" href="/assets/v6.css?v=8">
+<link rel="stylesheet" href="/assets/pages.css?v=8">
+<script>addEventListener("pagereveal",e=>{const v=e.viewTransition;if(v){document.documentElement.classList.add("vt");v.ready.catch(()=>{});v.finished.catch(()=>{})}})</script>
 </head>
-<body>
+<body class="home page contact-page">
 
-<nav class="topbar solid">
+<nav class="topbar" id="topbar">
   <a class="logo" href="/"><svg class="mk" viewBox="0 0 110 90" aria-hidden="true"><path d="M2.5 2.5h18v85h-18zM89.5 2.5h18v85h-18z"/><path class="t" d="M31 2.5h48L55 56z"/></svg>Magy Production</a>
   <div class="navlinks">
-    <a href="/#reels">Portofoliu</a>
+    <a href="/#clienti">Branduri</a>
+    <a href="/#filme">Filme</a>
+    <a href="/#reels">Reels</a>
     <a href="/#servicii">Servicii</a>
-    <a href="/personal/">Personal</a>
-    <a href="/contact/" class="on">Contact</a>
-    <a class="lang" href="/en/#contact" hreflang="en" lang="en">EN</a>
+    <a class="ask" href="/contact/">Cere ofertă</a>
+    <a class="lang" href="/en/" hreflang="en" lang="en">EN</a>
   </div>
 </nav>
 
 <main>
-  <div class="contact-grid">
-    <div>
-      <span class="eyebrow">Contact</span>
-      <h1 class="display">Hai să<br><span class="em">filmăm.</span></h1>
-      <p class="lead">Spune-mi pe scurt ce ai în minte — tip de proiect, când și unde. Îți răspund repede, cu o ofertă clară.</p>
-      <div class="rows">
-        <a class="row" href="#" data-wa="Salut Magy! ">
-          <span class="label">WhatsApp</span>
-          <span class="value"><span data-wa-number></span> <span class="arrow">→</span></span>
-        </a>
-        <a class="row" href="tel:+40728072003">
-          <span class="label">Telefon</span>
-          <span class="value">0728 072 003 <span class="arrow">→</span></span>
-        </a>
-        <a class="row" href="mailto:contact@magyproduction.ro">
-          <span class="label">Email</span>
-          <span class="value">contact@magyproduction.ro <span class="arrow">→</span></span>
-        </a>
-        <a class="row" href="https://instagram.com/bagel.magy" target="_blank" rel="noopener">
-          <span class="label">Instagram</span>
-          <span class="value">@bagel.magy <span class="arrow">→</span></span>
-        </a>
-      </div>
-    </div>
-
-    <div class="form-box">
-      <h2>Cere o ofertă</h2>
-      <p>Durează un minut. La final se deschide mesajul gata scris — doar apeși „Trimite”.</p>
-      <form class="brief" onsubmit="return false">
-        <label>Nume<input name="nume" autocomplete="name" required placeholder="Numele tău / firma"></label>
-        <label>Tip proiect
-          <select name="tip" required>
-            <option value="">Alege…</option>
-            <option>Reels social media</option>
-            <option>Film de prezentare</option>
-            <option>Eveniment</option>
-            <option>Video clinică</option>
-            <option>Video auto / showroom</option>
-            <option>Video restaurant</option>
-            <option>Editare / color grading</option>
-            <option>Altceva</option>
-          </select>
-        </label>
-        <label class="full">Când<input name="cand" placeholder="ex. finalul lunii, 12 decembrie"></label>
-        <label class="full" hidden>Exemplu de pe site<input name="ref" readonly></label>
-        <label class="full">Detalii<textarea name="mesaj" placeholder="Ce vrei să obții, unde postezi, câte clipuri, locația…"></textarea></label>
-        <div class="full actions">
-          <button class="btn primary" data-send="wa">Trimite pe WhatsApp</button>
-          <button class="btn" data-send="email">Trimite pe email</button>
-        </div>
-      </form>
+<section class="s6 contact6" id="contact" aria-label="Contact">
+  <div class="c-left">
+    <h1>Spune-mi despre proiect</h1>
+    <p>Câteva rânduri sunt de ajuns. Răspund cu o ofertă clară.</p>
+    <div class="ways">
+      <a href="https://wa.me/40728072003" data-wa="Salut Magy! "><span>WhatsApp</span><b>0728 072 003</b></a>
+      <a href="tel:+40728072003"><span>Telefon</span><b>0728 072 003</b></a>
+      <a href="mailto:contact@magyproduction.ro"><span>Email</span><b>contact@magyproduction.ro</b></a>
+      <a href="https://instagram.com/bagel.magy" target="_blank" rel="noopener"><span>Instagram</span><b>@bagel.magy</b></a>
     </div>
   </div>
+  <form class="brief" onsubmit="return false">
+    <label>Nume<input name="nume" autocomplete="name" required placeholder="Numele tău sau firma"></label>
+    <label>Tip proiect
+      <select name="tip" required>
+        <option value="">Alege…</option><option>Reels social media</option><option>Film de prezentare</option><option>Eveniment</option>
+        <option>Video clinică</option><option>Video auto / showroom</option><option>Video restaurant</option><option>Editare / color grading</option><option>Altceva</option>
+      </select>
+    </label>
+    <label class="full">Când<input name="cand" placeholder="ex. finalul lunii, 12 decembrie"></label>
+    <label class="full" hidden>Exemplu de pe site<input name="ref" readonly></label>
+    <label class="full">Detalii<textarea name="mesaj" placeholder="Ce vrei să obții, unde postezi, câte clipuri, locația…"></textarea></label>
+    <div class="full actions">
+      <button class="btn primary" data-send="wa">Trimite pe WhatsApp</button>
+      <button class="btn" data-send="email">Trimite pe email</button>
+    </div>
+  </form>
+</section>
 </main>
 
-<footer class="mini">
-  <span>© 2026 Magy Production</span>
-  <a href="/">Înapoi la portofoliu</a>
+<footer class="site">
+    <nav class="niche-links" aria-label="Servicii pe domenii">
+    <a href="/video-clinici/">Video clinici</a>
+    <a href="/video-auto/">Video auto</a>
+    <a href="/video-restaurante/">Video restaurante</a>
+    <a href="/video-evenimente/">Video evenimente</a>
+    <a href="/reels-branduri/">Reels branduri</a>
+  </nav>
+  <nav class="niche-links work" aria-label="Branduri">
+    <a href="/lucrari/flanco/">Flanco</a>
+    <a href="/lucrari/autoklass/">Autoklass</a>
+    <a href="/lucrari/dr-smile/">Dr. Smile</a>
+    <a href="/lucrari/eclipsa/">Eclipsa</a>
+    <a href="/lucrari/bcs-performance/">BCS Performance</a>
+    <a href="/lucrari/la-rocca/">La Rocca</a>
+    <a href="/lucrari/dentalite/">Dentalite</a>
+    <a href="/lucrari/dj-dia/">DJ Dia</a>
+  </nav>
+  <div class="foot-row">
+    <span>© 2026 Magy Production</span>
+    <a href="/personal/">Site personal</a>
+    <a href="https://instagram.com/bagel.magy" target="_blank" rel="noopener">@bagel.magy</a>
+    <a href="mailto:contact@magyproduction.ro">contact@magyproduction.ro</a>
+    <a href="/en/" hreflang="en" lang="en">English</a>
+  </div>
 </footer>
 
-<script src="/assets/site.js?v=7"></script>
-<script>
-const rows = [...document.querySelectorAll(".row")];
-rows.forEach((r, i) => setTimeout(() => r.classList.add("in"), 150 + i * 160));
-</script>
+<script src="/assets/site.js?v=8"></script>
+<script src="/assets/v4.js?v=8"></script>
+<script src="/assets/pages.js?v=8"></script>
 </body>
 </html>

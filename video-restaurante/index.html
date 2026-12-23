@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Video pentru restaurante și HoReCa — București | Magy Production</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -18,7 +18,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#070707">
+<meta name="theme-color" content="#000000">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -97,60 +97,89 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Instrument+Sans:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=7">
-<link rel="stylesheet" href="/assets/v4.css?v=7">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=8">
+<link rel="stylesheet" href="/assets/v4.css?v=8">
+<link rel="stylesheet" href="/assets/v6.css?v=8">
+<link rel="stylesheet" href="/assets/pages.css?v=8">
+<script>addEventListener("pagereveal",e=>{const v=e.viewTransition;if(v){document.documentElement.classList.add("vt");v.ready.catch(()=>{});v.finished.catch(()=>{})}})</script>
 </head>
-<body>
+<body class="home page service-page">
 
-<nav class="topbar solid">
+<nav class="topbar" id="topbar">
   <a class="logo" href="/"><svg class="mk" viewBox="0 0 110 90" aria-hidden="true"><path d="M2.5 2.5h18v85h-18zM89.5 2.5h18v85h-18z"/><path class="t" d="M31 2.5h48L55 56z"/></svg>Magy Production</a>
   <div class="navlinks">
-    <a href="/#reels">Portofoliu</a>
+    <a href="/#clienti">Branduri</a>
+    <a href="/#filme">Filme</a>
+    <a href="/#reels">Reels</a>
     <a href="/#servicii">Servicii</a>
-    <a href="/personal/">Personal</a>
-    <a href="/contact/">Contact</a>
+    <a class="ask" href="/contact/">Cere ofertă</a>
     <a class="lang" href="/en/" hreflang="en" lang="en">EN</a>
   </div>
 </nav>
 
-<header class="nhero">
-  <span class="eyebrow">Restaurante · Baruri · Cafenele</span>
-  <h1 class="display">Video pentru <span class="em">restaurante</span></h1>
-  <p class="lead">Mâncare, cocktailuri și atmosferă filmate de aproape și montate pe ritm. Reels care îi fac pe oameni să-și rezerve o masă.</p>
-  <div class="actions">
-    <a class="btn primary" href="/contact/?tip=Video%20restaurant">Cere ofertă</a>
-    <a class="btn" href="#lucrari">Vezi clipurile</a>
+<header class="lead service" id="sus">
+  <div class="pic" data-src="/videos/trio-vitium.mp4"><img src="/assets/posters/trio-vitium.webp" alt="" fetchpriority="high" width="1920" height="1136"><i></i><i></i><i></i></div>
+  <div class="cap">
+    <h1><span>Video pentru restaurante</span></h1>
+    <div class="row"><p>Preparate, cocktailuri și atmosfera locului, filmate de aproape și montate pe ritm.</p><div class="actions"><a class="btn primary" href="#clipuri">Vezi clipurile</a><a class="btn" href="/contact/?tip=Video%20restaurant">Cere ofertă</a></div></div>
   </div>
 </header>
 
-<section class="sec" id="lucrari">
-  <div class="grid" data-portfolio="horeca"></div>
+<main>
+<section class="s6 set" id="clipuri" style="--n:8">
+  <h2>Clipuri</h2>
+  <div class="phones" data-phones="vitium-asmr,la-bradeanu-dinamo,eclipsa-cocktail,rocca-5,vitium-anatomia,eclipsa-burger,rocca-23,la-rocca"></div>
+  <div class="phones-nav"><button class="prev" aria-label="Înapoi"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button><button class="next" aria-label="Înainte"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button></div>
+  <div class="films" data-films="eclipsa-film,feruccio"></div>
 </section>
 
-<section class="sec">
-  <div class="prose">
-    <h2>Oamenii mănâncă întâi cu ochii</h2>
-    <p>Un clip de 20 de secunde cu un preparat care sfârâie în tigaie spune mai mult decât orice meniu. Filmez fiecare pas — de la ingrediente la farfuria finală — și îl montez pe beat.</p><p>Am lucrat cu La Rocca și Eclipsa: preparate, cocktailuri și atmosfera din local.</p>
-    <ul class="ticks"><li>Food shots: preparare, detalii, plating</li><li>Cocktailuri și bar</li><li>Atmosfera serii și evenimentele din local</li><li>Clipuri cu chef-ul și echipa</li><li>Montaj pe beat, gata de Instagram și TikTok</li><li>Color grading care face mâncarea apetisantă</li></ul>
-  </div>
+<section class="s6 what" id="servicii">
+  <h2>Ce filmez</h2>
+  <dl><div><dt>Preparatele</dt><dd>De la ingrediente la farfuria finală.</dd></div><div><dt>Barul</dt><dd>Cocktailuri, gheață, abur și lumină.</dd></div><div><dt>Atmosfera</dt><dd>Seara, cu localul plin.</dd></div><div><dt>Chef-ul și echipa</dt><dd>Oamenii din spatele meniului.</dd></div></dl>
 </section>
 
-<section class="faq">
-  <h3>Întrebări frecvente</h3>
-  <details><summary>Trebuie să gătim special pentru filmare?</summary><p>Da, pregătim din timp preparatele pe care vrei să le arăți; atmosfera o filmăm din activitatea normală a localului.</p></details><details><summary>Filmați în timpul programului?</summary><p>Se poate. Food shots le facem de obicei înainte de deschidere, iar atmosfera în timpul serii.</p></details><details><summary>Cât costă?</summary><p>Depinde de numărul de clipuri și de zilele de filmare. Completează formularul de contact și primești o ofertă clară.</p></details>
+<section class="faq" id="faq">
+  <h2>Întrebări frecvente</h2>
+  <details><summary>Trebuie să gătim special pentru filmare?</summary><p>Da, pregătim din timp preparatele pe care vrei să le arăți; atmosfera o filmăm din activitatea normală a localului.</p></details><details><summary>Filmați în timpul programului?</summary><p>Se poate. Food shots le facem de obicei înainte de deschidere, iar atmosfera în timpul serii.</p></details><details><summary>Cât costă?</summary><p>Depinde de numărul de clipuri și de zilele de filmare. Completează <a href="/contact/">formularul de contact</a> și primești o ofertă clară.</p></details>
 </section>
+
+<section class="ask6">
+  <h2>Următorul e al tău.</h2>
+  <p>Spune-mi ce vrei să arăți. Primești o ofertă clară.</p>
+  <div class="actions"><a class="btn primary" href="/contact/?tip=Video%20restaurant">Cere ofertă</a><a class="btn" href="https://wa.me/40728072003" data-wa="Salut Magy! ">Scrie pe WhatsApp</a></div>
+</section>
+</main>
 
 <footer class="site">
-  <a class="cta display" href="/contact/?tip=Video%20restaurant">Cere ofertă <span class="arrow">→</span></a>
-  <nav class="niche-links" aria-label="Alte servicii"><a href="/">Toate clipurile</a><a href="/video-clinici/">Video clinici</a><a href="/video-auto/">Video auto</a><a href="/video-evenimente/">Video evenimente</a><a href="/reels-branduri/">Reels branduri</a></nav>
+    <nav class="niche-links" aria-label="Servicii pe domenii">
+    <a href="/video-clinici/">Video clinici</a>
+    <a href="/video-auto/">Video auto</a>
+    <a href="/video-restaurante/">Video restaurante</a>
+    <a href="/video-evenimente/">Video evenimente</a>
+    <a href="/reels-branduri/">Reels branduri</a>
+  </nav>
+  <nav class="niche-links work" aria-label="Branduri">
+    <a href="/lucrari/flanco/">Flanco</a>
+    <a href="/lucrari/autoklass/">Autoklass</a>
+    <a href="/lucrari/dr-smile/">Dr. Smile</a>
+    <a href="/lucrari/eclipsa/">Eclipsa</a>
+    <a href="/lucrari/bcs-performance/">BCS Performance</a>
+    <a href="/lucrari/la-rocca/">La Rocca</a>
+    <a href="/lucrari/dentalite/">Dentalite</a>
+    <a href="/lucrari/dj-dia/">DJ Dia</a>
+  </nav>
   <div class="foot-row">
     <span>© 2026 Magy Production</span>
+    <a href="/personal/">Site personal</a>
     <a href="https://instagram.com/bagel.magy" target="_blank" rel="noopener">@bagel.magy</a>
     <a href="mailto:contact@magyproduction.ro">contact@magyproduction.ro</a>
+    <a href="/en/" hreflang="en" lang="en">English</a>
   </div>
 </footer>
 
-<script src="/assets/site.js?v=7"></script>
+<script src="/assets/site.js?v=8"></script>
+<script src="/assets/v4.js?v=8"></script>
+<script src="/assets/pages.js?v=8"></script>
 </body>
 </html>

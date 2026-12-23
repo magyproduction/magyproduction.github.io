@@ -5,6 +5,7 @@ const html = document.documentElement;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const byId = id => M.VIDEOS.find(v => v.slug === id);
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const EN = (html.lang || "ro").startsWith("en");
 const canHover = matchMedia("(hover:hover) and (pointer:fine)").matches;
 const webgl = () => { try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; } };
 const motion = html.classList.contains("motion") && window.gsap && window.ScrollTrigger && webgl();
@@ -105,7 +106,7 @@ acts.forEach((a, i) => {
   const clips = a.dataset.clips.split(",").map(byId).filter(Boolean);
   h.innerHTML = `<span>${h.textContent}</span>`; pic.className = "pic"; cap.className = "cap"; row.className = "row";
   pic.innerHTML = `<img alt="" ${i ? 'loading="lazy"' : ""} src="/assets/posters/trio-${a.dataset.trio}.webp">`;
-  b.className = "btn"; b.type = "button"; b.textContent = clips.length > 1 ? "Vezi clipurile" : "Vezi clipul"; b.setAttribute("aria-label", `${b.textContent} ${h.textContent}`);
+  b.className = "btn"; b.type = "button"; b.textContent = EN ? (clips.length > 1 ? "Watch the clips" : "Watch the clip") : clips.length > 1 ? "Vezi clipurile" : "Vezi clipul"; b.setAttribute("aria-label", `${b.textContent} ${h.textContent}`);
   b.onclick = () => M.openFeed(clips, 0);
   row.append(p, b); cap.append(h, row); a.append(pic, cap);
   a.load = () => { if (a.vid) return; const v = a.vid = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.preload = "auto"; v.src = `/videos/trio-${a.dataset.trio}.mp4`;

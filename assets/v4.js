@@ -25,10 +25,12 @@ if (hv){
 }
 
 /* ---------- FEED pe tot ecranul ---------- */
+const ico = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const SPK = '<path d="M4 9.5v5h3.2L12 18.5v-13L7.2 9.5z" fill="currentColor"/>', I_OFF = ico(SPK + '<path d="M16 9.5l5 5M21 9.5l-5 5"/>'), I_ON = ico(SPK + '<path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.7a7.5 7.5 0 0 1 0 10.6"/>'), I_X = ico('<path d="M6 6l12 12M18 6L6 18"/>');
 let feed, feedList, feedObs, soundOn = false, current = null;
 function buildFeed(){
   feed = document.createElement("div"); feed.className = "feed";
-  feed.innerHTML = `<div class="bar"><span class="mono cnt"></span><div style="display:flex;gap:8px"><button class="snd" aria-label="${TX.sound}">🔇</button><button class="x" aria-label="${TX.close}">✕</button></div></div><div class="list"></div>`;
+  feed.innerHTML = `<div class="bar"><span class="mono cnt"></span><div style="display:flex;gap:8px"><button class="snd" aria-label="${TX.sound}">${I_OFF}</button><button class="x" aria-label="${TX.close}">${I_X}</button></div></div><div class="list"></div>`;
   document.body.appendChild(feed); feedList = feed.querySelector(".list");
   feed.querySelector(".x").onclick = closeFeed;
   feed.querySelector(".snd").onclick = () => toggleSound();
@@ -41,7 +43,7 @@ function buildFeed(){
 }
 function toggleSound(force){
   soundOn = force === undefined ? !soundOn : force;
-  feed.querySelector(".snd").textContent = soundOn ? "🔊" : "🔇";
+  feed.querySelector(".snd").innerHTML = soundOn ? I_ON : I_OFF;
   feed.querySelectorAll("video").forEach(v => v.muted = !soundOn);
   if (current) { const h = current.closest(".item").querySelector(".muted-hint"); h.textContent = soundOn ? TX.on : TX.off; h.classList.add("show"); setTimeout(() => h.classList.remove("show"), 900); }
 }
@@ -54,7 +56,7 @@ function openFeed(list, start){
       <div class="tap"></div><div class="muted-hint mono"></div>
       <div class="ov"><b></b><span class="mono"></span><a class="btn" href="${refLink(v.slug)}">${TX.want}</a></div></div>`;
     it.querySelector("b").textContent = title(v);
-    it.querySelector(".ov .mono").textContent = clipNo(v) + " · " + v.cats.map(c => CAT[c]).join(" · ") + " · " + dur(v.d);
+    it.querySelector(".ov .mono").textContent = v.cats.map(c => CAT[c]).join(" · ") + " · " + dur(v.d);
     const vid = it.querySelector("video"); vid.dataset.src = `/videos/${v.slug}.mp4`; vid.muted = !soundOn;
     vid.addEventListener("timeupdate", () => { if (vid.duration) it.querySelector(".progress i").style.width = (vid.currentTime / vid.duration * 100) + "%"; });
     it.querySelector(".tap").onclick = () => toggleSound();
