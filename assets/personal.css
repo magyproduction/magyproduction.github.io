@@ -1,0 +1,25 @@
+/* /personal/ — același limbaj ca prima pagină (v6.css), cu logo-ul din metal în locul camerei */
+.motion .markwrap{height:520vh;height:520svh}
+.me .markwrap{position:relative}
+.mark-still{position:absolute;left:50%;top:38%;height:auto;width:min(46vw,420px);transform:translate(-50%,-50%);color:#d6d8dd;fill:currentColor;stroke:currentColor;stroke-width:5;stroke-linejoin:round}
+.motion .mark-still{display:none}
+.me .wa{display:none}
+@media(orientation:landscape){.me .words{font-size:clamp(60px,11.4vw,280px)}}
+.me #film{position:absolute;left:0;top:100vh;top:100svh}
+.motion .me #film{top:0}
+.me .reel-end{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 30px;right:var(--pad)}
+.me .reel-end h2{font-size:clamp(36px,6.4vw,110px);letter-spacing:-.045em}
+html:not(.motion) .me .stage{padding-top:0}
+html:not(.motion) .me .mark-still{top:44svh}
+html:not(.motion) .me .reel{margin-top:100svh}
+.me .bts{margin-top:clamp(12px,2vw,24px)}
+.motion .me .bts{position:relative;inset:auto;visibility:visible;height:100vh;height:100svh}
+.motion .me .bts .cap{bottom:clamp(34px,6vh,60px)}
+.me .bts h3{font-size:clamp(54px,9.6vw,176px)}
+.me .final{margin-top:clamp(60px,10vh,120px)}
+.motion .me .final{height:220vh;height:220svh}
+.motion .me .final-txt{justify-content:flex-end;padding-bottom:clamp(40px,9vh,96px)}
+.me .final-txt h2{font-size:clamp(52px,min(8vw,13vh),140px)}
+html:not(.motion) .me .final{padding:clamp(60px,14vh,160px) 0 0}
+.home.me footer.site{padding-top:clamp(50px,9vh,100px)}
+@media(orientation:portrait){.me .reel-end{align-items:flex-start;flex-direction:column}}

@@ -96,6 +96,7 @@ function phoneCard(v, onOpen){
   el.onclick = onOpen; el.onkeydown = e => { if (e.key === "Enter") onOpen(); };
   return el;
 }
+Object.assign(M, { openFeed, phoneCard });   // folosite și în v6.js
 document.querySelectorAll("[data-phones]").forEach(strip => {
   const only = strip.dataset.phones ? strip.dataset.phones.split(",") : null;
   const chips = strip.dataset.chips ? document.getElementById(strip.dataset.chips) : null;

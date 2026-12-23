@@ -32,7 +32,21 @@ const CATS = {
    ------------------------------------------------------------ */
 const VIDEOS = [
   { slug: "cueno",            title: "Cueno",                                   cats: ["cinematic"],            wide: true, d: 110 },
-  { slug: "flanco-1",         title: "Flanco — Black Friday I",                 cats: ["branduri"],             d: 33 },
+  { slug: "flanco-detectivi", title: { ro: "Flanco — Detectivii", en: "Flanco — The detectives" }, cats: ["branduri"], d: 47 },
+  { slug: "autoklass-s580",   title: "Autoklass — S 580",                       cats: ["auto"],                 d: 62 },
+  { slug: "arbanit-fara-cuvinte", title: { ro: "Arbanit — Fără cuvinte", en: "Arbanit — No words" }, cats: ["branduri"], d: 31 },
+  { slug: "vitium-asmr",      title: "Vitium — ASMR",                           cats: ["horeca"],               d: 22 },
+  { slug: "cueno-fum",        title: { ro: "Cueno — Fum", en: "Cueno — Smoke" }, cats: ["branduri"],         d: 11 },
+  { slug: "la-bradeanu-dinamo", title: "La Brădeanu × Dinamo",                  cats: ["horeca", "branduri"],   d: 34 },
+  { slug: "mooft",            title: "Mooft Saloon Academy",                    cats: ["branduri"],             d: 49 },
+  { slug: "autoklass-g63",    title: "Autoklass — G 63",                        cats: ["auto"],                 d: 38 },
+  { slug: "arbanit-regulile", title: { ro: "Arbanit — Regulile jocului", en: "Arbanit — Rules of the game" }, cats: ["branduri"], d: 35 },
+  { slug: "vizia",            title: "Vizia",                                   cats: ["branduri"],             d: 28 },
+  { slug: "cueno-colectia",   title: { ro: "Cueno — Colecția", en: "Cueno — The collection" }, cats: ["branduri"], d: 14 },
+  { slug: "vitium-anatomia",  title: { ro: "Vitium — Anatomia burgerului", en: "Vitium — Anatomy of a burger" }, cats: ["horeca"], d: 12 },
+  { slug: "arbanit-meniu",    title: { ro: "Arbanit — Meniu degustare", en: "Arbanit — Tasting menu" }, cats: ["branduri"], d: 40 },
+  { slug: "eclipsa-film",     title: { ro: "Eclipsa Snagov — Film", en: "Eclipsa Snagov — Film" }, cats: ["cinematic", "horeca"], wide: true, d: 73 },
+  { slug: "feruccio",         title: "Feruccio",                                cats: ["cinematic", "horeca"],  wide: true, d: 30 },
   { slug: "autoklass-1",      title: "Autoklass — I",                           cats: ["auto"],                 d: 50 },
   { slug: "dentalite",        title: "Dentalite",                               cats: ["clinici"],              d: 27 },
   { slug: "eclipsa-cocktail", title: "Eclipsa — Cocktail",                      cats: ["horeca"],               d: 29 },
@@ -47,6 +61,9 @@ const VIDEOS = [
   { slug: "eclipsa-burger",   title: "Eclipsa — Burger",                        cats: ["horeca"],               d: 34 },
   { slug: "bcs-z-1",          title: "BCS Z — Vol. I",                          cats: ["auto"],                 d: 55 },
   { slug: "prive",            title: "Privé",                                   cats: ["evenimente"],           d: 30 },
+  { slug: "cueno-lumini",     title: { ro: "Cueno — Lumini", en: "Cueno — Lights" }, cats: ["branduri"],     d: 15 },
+  { slug: "flanco-1",         title: "Flanco — Black Friday I",                 cats: ["branduri"],             d: 33 },
+  { slug: "cueno-o-zi",       title: { ro: "Cueno — O zi întreagă", en: "Cueno — All day long" }, cats: ["branduri"], d: 20 },
   { slug: "flanco-5",         title: "Flanco — Black Friday II",                cats: ["branduri"],             d: 41 },
   { slug: "ferma",            title: { ro: "Fermă — Tractor", en: "Farm — Tractor" }, cats: ["branduri"],     d: 14 },
   { slug: "rocca-5",          title: "La Rocca — I",                            cats: ["horeca"],               d: 33 },
@@ -77,11 +94,19 @@ const T = {
   ro: { all: "Toate", projects: n => n + (n === 1 ? " proiect" : " proiecte"), showAll: n => `Arată toate (${n})`,
         close: "Închide", want: "Vreau un video ca ăsta →", menu: "Meniu",
         mailSubject: "Cerere ofertă video", hello: "Salut! Aș vrea o ofertă:",
-        fName: "Nume", fType: "Tip proiect", fWhen: "Când", fMsg: "Detalii", fRef: "Exemplu de pe site" },
+        fName: "Nume", fType: "Tip proiect", fWhen: "Când", fMsg: "Detalii", fRef: "Exemplu de pe site",
+        waTitle: "Scrie-mi pe WhatsApp", waScan: "Scanează cu camera telefonului și se deschide conversația cu mine.", waWeb: "Deschide WhatsApp aici", waRetry: "Încearcă din nou WhatsApp",
+        waFail: "Nu s-a deschis WhatsApp? Copiază numărul sau sună-mă.", waPick: "Deschide conversația sau copiază numărul.", waOpen: "Deschide WhatsApp", call: "Sună", copyNum: "Copiază numărul",
+        mailTitle: "Scrie-mi pe email", mailText: "Alege de unde vrei să trimiți sau copiază adresa.", gmail: "Gmail", outlook: "Outlook", mailApp: "Aplicația de mail", copyMail: "Copiază adresa",
+        yourMsg: "Mesajul tău", copyMsg: "Copiază mesajul", copied: "Copiat" },
   en: { all: "All", projects: n => n + (n === 1 ? " project" : " projects"), showAll: n => `Show all (${n})`,
         close: "Close", want: "I want a video like this →", menu: "Menu",
         mailSubject: "Video quote request", hello: "Hi! I'd like a quote:",
-        fName: "Name", fType: "Project type", fWhen: "When", fMsg: "Details", fRef: "Example from the site" },
+        fName: "Name", fType: "Project type", fWhen: "When", fMsg: "Details", fRef: "Example from the site",
+        waTitle: "Message me on WhatsApp", waScan: "Scan it with your phone camera and our chat opens.", waWeb: "Open WhatsApp here", waRetry: "Try WhatsApp again",
+        waFail: "WhatsApp didn't open? Copy the number or call me.", waPick: "Open the chat or copy the number.", waOpen: "Open WhatsApp", call: "Call", copyNum: "Copy the number",
+        mailTitle: "Email me", mailText: "Pick where you want to send it from, or copy the address.", gmail: "Gmail", outlook: "Outlook", mailApp: "Mail app", copyMail: "Copy the address",
+        yourMsg: "Your message", copyMsg: "Copy the message", copied: "Copied" },
 }[LANG];
 const ROOT = LANG === "en" ? "/en/" : "/";
 const tr = v => typeof v === "object" ? (v[LANG] || v.ro) : v;
@@ -265,7 +290,7 @@ const waLink = text => `https://wa.me/${CONFIG.whatsapp}` + (text ? "?text=" + e
 function initContactBits(){
   if (CONFIG.whatsapp && !document.querySelector(".wa")){
     const a = document.createElement("a");
-    a.className = "wa"; a.href = waLink(LANG === "en" ? "Hi Magy! " : "Salut Magy! "); a.target = "_blank"; a.rel = "noopener";
+    a.className = "wa"; a.dataset.wa = LANG === "en" ? "Hi Magy! " : "Salut Magy! ";
     a.setAttribute("aria-label", "WhatsApp"); a.innerHTML = WA_SVG;
     document.body.appendChild(a);
   }
@@ -278,6 +303,78 @@ function initContactBits(){
     el.textContent = n.startsWith("40") ? "0" + n.slice(2).replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3") : "+" + n;
   });
 }
+
+/* ---------- PANOU DE CONTACT ----------
+   Linkurile directe nu merg la toată lumea: „mailto:” pornește programul de mail al calculatorului (la mulți Gmail în browser,
+   cu ecran de logare), iar wa.me cere WhatsApp Web pe desktop. Aici omul alege, iar numărul și adresa sunt mereu la vedere. */
+const touch = matchMedia("(hover:none) and (pointer:coarse)").matches;
+/* browserele din Instagram, Facebook și TikTok nu știu mereu linkurile whatsapp:// — acolo panoul apare direct */
+const inApp = /Instagram|FBA[NV]|FB_IAB|TikTok|musical_ly|Bytedance|Line\//i.test(navigator.userAgent);
+const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const prettyTel = () => { const n = CONFIG.whatsapp; return n.startsWith("40") ? "0" + n.slice(2).replace(/(\d{3})(\d{3})(\d{3})/, "$1 $2 $3") : "+" + n; };
+let sheet, sheetFrom;
+function closeSheet(){ if (sheet && sheet.open) sheet.close(); }
+function copyBtn(b, value){
+  b.addEventListener("click", async () => {
+    const old = b.textContent;
+    try { await navigator.clipboard.writeText(value); }
+    catch { const t = document.createElement("textarea"); t.value = value; sheet.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+    b.textContent = T.copied; setTimeout(() => { b.textContent = old; }, 1600);
+  });
+}
+function openSheet(kind, text, failed){
+  if (!sheet){
+    sheet = document.createElement("dialog"); sheet.className = "csheet"; document.body.appendChild(sheet);
+    sheet.addEventListener("click", e => { if (e.target === sheet) closeSheet(); });
+    sheet.addEventListener("close", () => { document.documentElement.style.overflow = ""; if (sheetFrom && sheetFrom.isConnected) sheetFrom.focus({ preventScroll: true }); });
+  }
+  const wa = kind === "wa", msg = (text || "").trim(), body = msg.includes("\n") ? msg : "";
+  const subj = T.mailSubject, q = o => Object.entries(o).filter(([, v]) => v).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
+  sheet.innerHTML = `<div class="cs"><button class="cs-x" type="button" aria-label="${T.close}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button>
+    <h2></h2><p class="cs-p"></p>${wa && !touch ? '<div class="cs-qr"></div>' : ""}<p class="cs-big"></p><div class="cs-act"></div>${body ? `<details class="cs-msg"${wa ? "" : " open"}><summary>${T.yourMsg}</summary><pre></pre><button type="button" class="btn">${T.copyMsg}</button></details>` : ""}</div>`;
+  const $ = s => sheet.querySelector(s), act = $(".cs-act");
+  const add = (label, href, primary, blank) => { const a = document.createElement(href ? "a" : "button"); a.className = "btn" + (primary ? " primary" : ""); a.textContent = label;
+    if (href){ a.href = href; a.dataset.direct = ""; if (blank){ a.target = "_blank"; a.rel = "noopener"; } } else a.type = "button"; act.appendChild(a); return a; };
+  $("h2").textContent = wa ? T.waTitle : T.mailTitle;
+  $(".cs-p").textContent = wa ? (failed ? T.waFail : touch ? T.waPick : T.waScan) : T.mailText;
+  $(".cs-big").textContent = wa ? prettyTel() : CONFIG.email;
+  if (wa){
+    add(failed ? T.waRetry : touch ? T.waOpen : T.waWeb, waLink(msg), true, !touch);
+    if (touch) add(T.call, "tel:+" + CONFIG.whatsapp);
+    copyBtn(add(T.copyNum), "+" + CONFIG.whatsapp);
+    if (!touch) drawQR($(".cs-qr"), waLink(msg.length < 420 ? msg : ""));
+  } else {
+    const app = `mailto:${CONFIG.email}?` + q({ subject: subj, body }), gm = "https://mail.google.com/mail/?" + q({ view: "cm", fs: "1", to: CONFIG.email, su: subj, body }),
+          ol = "https://outlook.live.com/mail/0/deeplink/compose?" + q({ to: CONFIG.email, subject: subj, body });
+    if (touch){ add(T.mailApp, app, true); if (iOS) add(T.gmail, "googlegmail:///co?" + q({ to: CONFIG.email, subject: subj, body })); } else { add(T.gmail, gm, true, true); add(T.outlook, ol, false, true); add(T.mailApp, app); }
+    copyBtn(add(T.copyMail), CONFIG.email);
+  }
+  if (body){ $("pre").textContent = body; copyBtn($(".cs-msg .btn"), body); }
+  $(".cs-x").onclick = closeSheet;
+  if (!sheet.open){ sheetFrom = document.activeElement; sheet.showModal(); document.documentElement.style.overflow = "hidden"; }
+}
+function drawQR(box, url){
+  const go = () => { const c = window.qrcode(0, "M"); c.addData(url); c.make(); const n = c.getModuleCount(); let d = "";
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (c.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`;
+    box.innerHTML = `<svg viewBox="-3 -3 ${n + 6} ${n + 6}" role="img" aria-label="QR WhatsApp" shape-rendering="crispEdges"><path d="${d}"/></svg>`; };
+  if (window.qrcode) return go();
+  const s = document.createElement("script"); s.src = "/assets/vendor/qrcode.min.js"; s.onload = go; s.onerror = () => { box.hidden = true; }; document.head.appendChild(s);
+}
+/* WhatsApp: pe telefon pornește direct aplicația; dacă după o clipă pagina e tot aici, apare panoul */
+function goWhatsApp(text){
+  if (!touch || inApp) return openSheet("wa", text);
+  let left = false; const gone = () => { left = true; };
+  addEventListener("pagehide", gone, { once: true }); addEventListener("blur", gone, { once: true });
+  document.addEventListener("visibilitychange", gone, { once: true });
+  window.Magy.launch(`whatsapp://send?phone=${CONFIG.whatsapp}` + (text ? "&text=" + encodeURIComponent(text) : ""));
+  setTimeout(() => { removeEventListener("pagehide", gone); removeEventListener("blur", gone); document.removeEventListener("visibilitychange", gone);
+    if (!left && document.visibilityState === "visible") openSheet("wa", text, true); }, 1600);
+}
+document.addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a || "direct" in a.dataset || e.metaKey || e.ctrlKey) return;
+  if ("wa" in a.dataset || /^https:\/\/wa\.me\//.test(a.href)){ e.preventDefault(); goWhatsApp(a.dataset.wa || ""); }
+  else if (a.protocol === "mailto:"){ e.preventDefault(); openSheet("mail"); }
+});
 
 /* ---------- FORMULAR BRIEF (fără server: compune mesaj WhatsApp / email) ---------- */
 function initBrief(){
@@ -301,8 +398,7 @@ function initBrief(){
       e.preventDefault();
       if (!form.reportValidity()) return;
       const text = compose();
-      if (b.dataset.send === "wa") window.open(waLink(text), "_blank", "noopener");
-      else location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(T.mailSubject + (form.tip.value ? " — " + form.tip.value : ""))}&body=${encodeURIComponent(text)}`;
+      if (b.dataset.send === "wa") goWhatsApp(text); else openSheet("mail", text);
     });
   });
 }
@@ -348,5 +444,5 @@ document.querySelectorAll("[data-portfolio]").forEach(g => {
                      limit: g.dataset.limit ? +g.dataset.limit : 0 });
 });
 
-window.Magy = { openVideo, VIDEOS, CONFIG };
+window.Magy = { openVideo, VIDEOS, CONFIG, launch: url => { location.href = url; } };
 })();

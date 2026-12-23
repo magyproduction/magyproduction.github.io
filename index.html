@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Magy Production — Videograf București | Filmare & Editare Video</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="description" content="Videograf în București: reels pentru social media, filme de prezentare, video pentru clinici, showroom-uri auto, restaurante și evenimente. Filmare, montaj și color grading — Magy Production.">
 <link rel="canonical" href="https://magyproduction.ro/">
 <link rel="alternate" hreflang="ro" href="https://magyproduction.ro/">
@@ -14,11 +17,11 @@
 <meta property="og:url" content="https://magyproduction.ro/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ro_RO">
-<meta property="og:image" content="https://magyproduction.ro/assets/og-2026.jpg">
+<meta property="og:image" content="https://magyproduction.ro/assets/og-magy.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#070707">
+<meta name="theme-color" content="#000000">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,7 +32,8 @@
   "url": "https://magyproduction.ro/",
   "email": "contact@magyproduction.ro",
   "telephone": "+40728072003",
-  "image": "https://magyproduction.ro/assets/og-2026.jpg",
+  "image": "https://magyproduction.ro/assets/og-magy.jpg",
+  "logo": "https://magyproduction.ro/assets/logo-512.png",
   "address": { "@type": "PostalAddress", "addressLocality": "București", "addressCountry": "RO" },
   "areaServed": ["București", "România", "Europa"],
   "sameAs": ["https://instagram.com/bagel.magy"],
@@ -65,131 +69,149 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/site.css?v=7">
 <link rel="stylesheet" href="/assets/v4.css">
+<link rel="stylesheet" href="/assets/v6.css?v=7">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("motion")</script>
 </head>
-<body>
+<body class="home">
 
 <nav class="topbar" id="topbar">
-  <a class="logo" href="/">Magy<i>.</i></a>
+  <a class="logo" href="/"><svg class="mk" viewBox="0 0 110 90" aria-hidden="true"><path d="M2.5 2.5h18v85h-18zM89.5 2.5h18v85h-18z"/><path class="t" d="M31 2.5h48L55 56z"/></svg>Magy Production</a>
   <div class="navlinks">
-    <a href="#reels"><b>01</b>Reels</a>
-    <a href="#filme"><b>02</b>Filme</a>
-    <a href="#servicii"><b>03</b>Servicii</a>
-    <a href="#clienti"><b>04</b>Clienți</a>
-    <a href="#contact"><b>05</b>Contact</a>
+    <a href="#clienti">Branduri</a>
+    <a href="#filme">Filme</a>
+    <a href="#reels">Reels</a>
+    <a href="#servicii">Servicii</a>
+    <a class="ask" href="#contact">Cere ofertă</a>
     <a class="lang" href="/en/" hreflang="en" lang="en">EN</a>
   </div>
 </nav>
 
-<!-- A. SHOWREEL PE PRIMUL ECRAN -->
-<header class="hero">
-  <video src="/videos/showreel.mp4" poster="/assets/posters/showreel.webp" autoplay muted loop playsinline></video>
-  <div class="hud mono" aria-hidden="true">
-    <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-    <span class="rec"><i></i>REC</span>
-    <span class="tc">TC 00:00:00:00</span>
-  </div>
-  <div class="hero-copy">
-    <span class="mono" style="color:var(--rec)">● Showreel 2026</span>
-    <h1 class="display" style="margin-top:14px">Filmez. Editez.<br>Livrez<span>.</span></h1>
-    <p>Reels, filme de prezentare și evenimente pentru clinici, showroom-uri, restaurante și branduri — din București, în toată țara.</p>
-    <div class="actions">
-      <a class="btn primary" href="#reels">Vezi lucrările</a>
-      <a class="btn" href="#contact" data-tip="Reels social media">Cere ofertă</a>
+<!-- 1. RIG-UL: scroll-ul îl desface, scoate cadrele din el și intră prin monitor în showreel -->
+<header class="rigwrap" id="sus">
+  <div class="stage">
+    <div class="words" aria-hidden="true"><div><b></b><b>Filmez.</b><b>Editez.</b><b>Livrez.</b><b></b></div></div>
+    <img class="rig-still" loading="lazy" src="/assets/rig.webp" alt="Cameră video cu matte box, mânere și monitor" width="1400" height="1400">
+    <canvas class="rig" aria-hidden="true"></canvas>
+    <video class="reel" src="/videos/showreel.mp4" poster="/assets/posters/showreel.webp" autoplay muted loop playsinline></video>
+    <div class="intro">
+      <h1>Videograf în București</h1>
+      <p>Reels și filme de prezentare, de la filmare la montaj final.</p>
+      <div class="actions"><a class="btn primary" href="#clienti">Vezi clipurile</a><a class="btn" href="#contact">Cere ofertă</a></div>
     </div>
+    <div class="says">
+      <p>Vin la tine cu camera, luminile și microfonul: în showroom, în cabinet, în bucătărie, pe teren.</p>
+      <p>Montaj, sunet, grafică și culoare, în DaVinci Resolve.</p>
+      <p>Vertical pentru telefon, orizontal pentru site. Gata de postat.</p>
+    </div>
+    <div class="reel-end"><button class="btn primary" type="button" data-play="showreel">Vezi showreelul</button></div>
   </div>
 </header>
 
-<div class="ticker mono" aria-label="Clienți"><div>
-  <span>Flanco</span><span>Autoklass</span><span>Dr. Smile</span><span>Dentalite</span><span>Zorilă Dent</span><span>BCS Performance</span><span>La Rocca</span><span>Eclipsa</span><span>Kinetolin</span><span>Privé</span><span>DJ Dia</span>
-  <span>Flanco</span><span>Autoklass</span><span>Dr. Smile</span><span>Dentalite</span><span>Zorilă Dent</span><span>BCS Performance</span><span>La Rocca</span><span>Eclipsa</span><span>Kinetolin</span><span>Privé</span><span>DJ Dia</span>
-</div></div>
+<!-- 2. CLIENȚII: trei clipuri pe tot ecranul, schimbate cu tranziții de montaj -->
+<section class="clients6" id="clienti" aria-labelledby="h-clienti">
+  <h2 id="h-clienti">Privește mai de aproape.</h2>
+  <div class="acts"><div class="acts-stage">
+    <article class="act" data-trio="flanco" data-cut="cols" data-clips="flanco-detectivi,flanco-1,flanco-5">
+      <h3>Flanco</h3><p>Black Friday, povestit ca un caz de detectivi.</p>
+    </article>
+    <article class="act" data-trio="autoklass" data-cut="whip" data-clips="autoklass-1,autoklass-s580,autoklass-g63,autoklass-7">
+      <h3>Autoklass</h3><p>Mașini prezentate în showroom, la Pipera, Chitila, Ploiești și Constanța.</p>
+    </article>
+    <article class="act" data-trio="dr-smile" data-cut="punch" data-clips="dr-smile-cas,dr-smile">
+      <h3>Dr. Smile</h3><p>Clinica filmată din interior, cu medicii în cadru.</p>
+    </article>
+    <article class="act" data-trio="arbanit" data-cut="tac" data-clips="arbanit-fara-cuvinte,arbanit-meniu,arbanit-regulile">
+      <h3>Arbanit</h3><p>Reclame cu scenariu și actori, plus produsul animat.</p>
+    </article>
+    <article class="act" data-trio="eclipsa" data-cut="whip" data-clips="eclipsa-cocktail,eclipsa-burger">
+      <h3>Eclipsa</h3><p>Bucătăria și barul restaurantului de la Snagov.</p>
+    </article>
+    <article class="act" data-trio="cueno" data-cut="cols" data-clips="cueno-fum,cueno-colectia,cueno-lumini,cueno-o-zi">
+      <h3>Cueno</h3><p>Ceasuri filmate în fum, lumini colorate și macro.</p>
+    </article>
+    <article class="act" data-trio="vitium" data-cut="punch" data-clips="vitium-asmr,vitium-anatomia">
+      <h3>Vitium</h3><p>Burgeri filmați de aproape, în stil ASMR.</p>
+    </article>
+    <article class="act" data-trio="la-bradeanu" data-cut="whip" data-clips="la-bradeanu-dinamo">
+      <h3>La Brădeanu</h3><p>Spotul „Transferul sezonului”, împreună cu Dinamo.</p>
+    </article>
+    <article class="act" data-trio="bcs" data-cut="tac" data-clips="bcs-vopsitorie,bcs-z-1,bcs-z-3">
+      <h3>BCS Performance</h3><p>Atelierul și vopsitoria, până la ultimul strat de lac.</p>
+    </article>
+  </div></div>
+</section>
 
-<!-- B. REELS CA ÎN TELEFON -->
-<section class="v4sec" id="reels">
-  <div class="v4head">
-    <h2 class="display"><small>01 — Social media</small>Reels</h2>
-    <p>Apasă pe un clip ca să-l vezi pe tot ecranul. Dai swipe în sus pentru următorul, atingi ecranul pentru sunet.</p>
-  </div>
+<!-- 3. FILME -->
+<section class="s6" id="filme">
+  <h2>Filme</h2>
+  <div class="films" data-films="cueno,eclipsa-film,feruccio,kinetolin,bks-cine,siri-im-back"></div>
+</section>
+
+<!-- 4. CULOARE -->
+<section class="s6" id="grading">
+  <div class="sweepwrap"><div class="sweepstage">
+    <h2>Din cameră. După culoare.</h2>
+    <div class="sweep" data-sweep>
+      <div class="sw"><img src="/assets/grading/a-before.jpg" alt="Clinică, din cameră" loading="lazy"><div class="g"><img src="/assets/grading/a-after.jpg" alt="Clinică, după culoare" loading="lazy"></div></div>
+      <div class="sw"><img src="/assets/grading/b-before.jpg" alt="Produs, din cameră" loading="lazy"><div class="g"><img src="/assets/grading/b-after.jpg" alt="Produs, după culoare" loading="lazy"></div></div>
+      <div class="sw big" data-pair="/videos/grading-pair.mp4">
+        <img src="/assets/posters/grading-raw.webp" alt="Porsche, din cameră" loading="lazy"><canvas></canvas>
+        <div class="g"><img src="/assets/posters/grading-graded.webp" alt="Porsche, după culoare" loading="lazy"><canvas></canvas></div>
+      </div>
+      <div class="sw"><img src="/assets/grading/d-before.jpg" alt="Fashion, din cameră" loading="lazy"><div class="g"><img src="/assets/grading/d-after.jpg" alt="Fashion, după culoare" loading="lazy"></div></div>
+      <div class="sw"><img src="/assets/grading/c-before.jpg" alt="Macro, din cameră" loading="lazy" style="object-position:30% 50%"><div class="g"><img src="/assets/grading/c-after.jpg" alt="Macro, după culoare" loading="lazy" style="object-position:30% 50%"></div></div>
+      <div class="sweepline" role="slider" tabindex="0" aria-label="Cât din cadru e colorat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 5. TOATE REELS -->
+<section class="s6" id="reels">
+  <div class="head6"><h2>Reels pentru <span class="flick" data-flick="restaurante,mașini,ceasuri,clinici,concerte,costume,burgeri">orice.</span></h2><p>Apasă pe unul și îl vezi pe tot ecranul, cu sunet.</p></div>
   <div class="chips" id="chips"></div>
   <div class="phones" data-phones data-chips="chips"></div>
-  <div class="phones-nav"><button class="prev" aria-label="Înapoi">←</button><button class="next" aria-label="Înainte">→</button></div>
+  <div class="phones-nav"><button class="prev" aria-label="Înapoi"><svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5"/></svg></button><button class="next" aria-label="Înainte"><svg viewBox="0 0 16 16"><path d="M6 3l5 5-5 5"/></svg></button></div>
 </section>
 
-<!-- FILME ORIZONTALE -->
-<section class="v4sec" id="filme">
-  <div class="v4head">
-    <h2 class="display"><small>02 — Filme</small>Cinema<span class="outline">scope</span></h2>
-    <p>Filme de prezentare și proiecte cinematice, filmate și gradate de la zero.</p>
+<!-- 6. SERVICII -->
+<section class="s6" id="servicii">
+  <h2 class="sr-only">Servicii</h2>
+  <div class="offer">
+    <a href="#contact" data-tip="Reels social media" data-clip="vitium-asmr"><h3>Reels</h3><p>Verticale, gata de postat: filmare, montaj, subtitrări, muzică și culoare.</p></a>
+    <a href="#contact" data-tip="Film de prezentare" data-clip="bks-atelier"><h3>Film de prezentare</h3><p>Orizontal pentru site, plus variante scurte din aceeași filmare.</p></a>
+    <a href="#contact" data-tip="Eveniment" data-clip="dj-dia-best-of"><h3>Evenimente</h3><p>Aftermovie și clipuri scurte, de la lansări la concerte.</p></a>
+    <a href="#contact" data-tip="Editare / color grading" data-clip="autoklass-g63"><h3>Montaj și culoare</h3><p>Ai deja filmările? Le montez și le colorez în DaVinci Resolve.</p></a>
   </div>
-  <div class="films" data-films></div>
 </section>
 
-<!-- COLOR GRADING PE VIDEO -->
-<section class="v4sec" id="grading">
-  <div class="v4head">
-    <h2 class="display"><small>03 — Color</small>Raw → <span style="color:var(--rec)">Graded</span></h2>
-    <p>Același cadru, în mișcare: stânga e fișierul din cameră, dreapta e după grading în DaVinci Resolve. Trage de linie.</p>
-  </div>
-  <div style="display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:18px;align-items:start" class="grade-wrap">
-    <div class="vba" style="aspect-ratio:9/16">
-      <video src="/videos/grading-raw.mp4" muted loop playsinline preload="auto" poster="/assets/posters/grading-raw.webp"></video>
-      <video class="after" src="/videos/grading-graded.mp4" muted loop playsinline preload="auto" poster="/assets/posters/grading-graded.webp"></video>
-      <div class="line"><span>⟷</span></div>
-      <span class="tag l mono">Raw</span><span class="tag r mono">Graded</span>
-    </div>
-    <div class="ba-row">
-      <div class="ba-card"><img class="ba-after" src="/assets/grading/a-after.jpg" alt="Clinică — după" loading="lazy"><div class="ba-top"><img src="/assets/grading/a-before.jpg" alt="Clinică — înainte" loading="lazy"></div><div class="ba-line"><span class="ba-handle">⟷</span></div></div>
-      <div class="ba-card"><img class="ba-after" src="/assets/grading/b-after.jpg" alt="Produs — după" loading="lazy"><div class="ba-top"><img src="/assets/grading/b-before.jpg" alt="Produs — înainte" loading="lazy"></div><div class="ba-line"><span class="ba-handle">⟷</span></div></div>
-      <div class="ba-card"><img class="ba-after" src="/assets/grading/d-after.jpg" alt="Fashion — după" loading="lazy"><div class="ba-top"><img src="/assets/grading/d-before.jpg" alt="Fashion — înainte" loading="lazy"></div><div class="ba-line"><span class="ba-handle">⟷</span></div></div>
-      <div class="ba-card"><img class="ba-after" src="/assets/grading/c-after.jpg" alt="Macro — după" loading="lazy" style="object-position:30% 50%"><div class="ba-top"><img src="/assets/grading/c-before.jpg" alt="Macro — înainte" loading="lazy" style="object-position:30% 50%"></div><div class="ba-line"><span class="ba-handle">⟷</span></div></div>
+<!-- 7. FINALUL: camera se întoarce spre tine și intrăm prin obiectiv, până în diafragmă -->
+<section class="final" id="final">
+  <div class="final-stage">
+    <div class="final-txt">
+      <h2>Următorul e al tău.</h2>
+      <p>Spune-mi ce vrei să arăți. Primești o ofertă clară.</p>
+      <div class="actions"><a class="btn primary" href="#contact">Cere ofertă</a><a class="btn" href="https://wa.me/40728072003" data-wa="Salut Magy! ">Scrie pe WhatsApp</a></div>
     </div>
   </div>
 </section>
 
-<!-- SERVICII -->
-<section class="v4sec" id="servicii">
-  <div class="v4head">
-    <h2 class="display"><small>04 — Servicii</small>Ce fac</h2>
-    <p>De la o zi de filmare la un pachet lunar de clipuri.</p>
-  </div>
-  <div class="services">
-    <article class="svc"><span class="n mono">01</span><h3>Reels pentru social media</h3><p>Clipuri verticale gata de postat: filmare, montaj, subtitrări, muzică și color grading.</p><a class="btn" href="#contact" data-tip="Reels social media">Cere ofertă</a></article>
-    <article class="svc"><span class="n mono">02</span><h3>Film de prezentare</h3><p>Clinică, showroom, restaurant sau brand — orizontal pentru site, plus variante scurte.</p><a class="btn" href="#contact" data-tip="Film de prezentare">Cere ofertă</a></article>
-    <article class="svc"><span class="n mono">03</span><h3>Evenimente</h3><p>Aftermovie și clipuri scurte de la conferințe, lansări, concerte și petreceri.</p><a class="btn" href="#contact" data-tip="Eveniment">Cere ofertă</a></article>
-    <article class="svc"><span class="n mono">04</span><h3>Editare &amp; color</h3><p>Ai deja filmările? Le montez și le gradez în DaVinci Resolve.</p><a class="btn" href="#contact" data-tip="Editare / color grading">Cere ofertă</a></article>
-  </div>
-</section>
-
-<!-- CLIENȚI -->
-<section class="v4sec" id="clienti">
-  <div class="v4head">
-    <h2 class="display"><small>05 — Proiecte</small>Clienți</h2>
-    <p>Toate clipurile livrate, pe fiecare client.</p>
-  </div>
-  <div class="clientgrid">
-    <a class="client" href="/lucrari/flanco/"><img src="/assets/posters/flanco-1.webp" alt="" loading="lazy"><div class="lab"><b>Flanco</b><span class="mono"><em>●</em> Retail · 2 clipuri</span></div></a>
-    <a class="client" href="/lucrari/autoklass/"><img src="/assets/posters/autoklass-1.webp" alt="" loading="lazy"><div class="lab"><b>Autoklass</b><span class="mono"><em>●</em> Automotive · 2 clipuri</span></div></a>
-    <a class="client" href="/lucrari/bcs-performance/"><img src="/assets/posters/bcs-vopsitorie.webp" alt="" loading="lazy"><div class="lab"><b>BCS Performance</b><span class="mono"><em>●</em> Automotive · 3 clipuri</span></div></a>
-    <a class="client" href="/lucrari/eclipsa/"><img src="/assets/posters/eclipsa-cocktail.webp" alt="" loading="lazy"><div class="lab"><b>Eclipsa</b><span class="mono"><em>●</em> HoReCa · 2 clipuri</span></div></a>
-    <a class="client" href="/lucrari/la-rocca/"><img src="/assets/posters/rocca-5.webp" alt="" loading="lazy"><div class="lab"><b>La Rocca</b><span class="mono"><em>●</em> HoReCa · 3 clipuri</span></div></a>
-    <a class="client" href="/lucrari/dr-smile/"><img src="/assets/posters/dr-smile-cas.webp" alt="" loading="lazy"><div class="lab"><b>Dr. Smile</b><span class="mono"><em>●</em> Clinică · 2 clipuri</span></div></a>
-    <a class="client" href="/lucrari/dentalite/"><img src="/assets/posters/dentalite.webp" alt="" loading="lazy"><div class="lab"><b>Dentalite</b><span class="mono"><em>●</em> Clinică · 1 clip</span></div></a>
-    <a class="client" href="/lucrari/kinetolin/"><img src="/assets/posters/kinetolin.webp" alt="" loading="lazy"><div class="lab"><b>Kinetolin</b><span class="mono"><em>●</em> Clinică · film</span></div></a>
-    <a class="client" href="/lucrari/dj-dia/"><img src="/assets/posters/dj-dia-best-of.webp" alt="" loading="lazy"><div class="lab"><b>DJ Dia</b><span class="mono"><em>●</em> Evenimente · 3 clipuri</span></div></a>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="v4sec" id="contact">
-  <div class="v4head">
-    <h2 class="display"><small>06 — Contact</small>Hai să <span style="color:var(--rec)">filmăm.</span></h2>
-    <p>Spune-mi pe scurt ce ai în minte. La final se deschide mesajul gata scris — doar apeși „Trimite”.</p>
+<!-- 8. CONTACT -->
+<section class="s6 contact6" id="contact" aria-label="Contact">
+  <div class="c-left">
+    <h2>Spune-mi despre proiect</h2>
+    <p>Câteva rânduri sunt de ajuns.</p>
+    <div class="ways">
+      <a href="https://wa.me/40728072003" data-wa="Salut Magy! "><span>WhatsApp</span><b>0728 072 003</b></a>
+      <a href="tel:+40728072003"><span>Telefon</span><b>0728 072 003</b></a>
+      <a href="mailto:contact@magyproduction.ro"><span>Email</span><b>contact@magyproduction.ro</b></a>
+      <a href="https://instagram.com/bagel.magy" target="_blank" rel="noopener"><span>Instagram</span><b>@bagel.magy</b></a>
+    </div>
   </div>
   <form class="brief" onsubmit="return false">
-    <label>Nume<input name="nume" autocomplete="name" required placeholder="Numele tău / firma"></label>
+    <label>Nume<input name="nume" autocomplete="name" required placeholder="Numele tău sau firma"></label>
     <label>Tip proiect
       <select name="tip" required>
         <option value="">Alege…</option><option>Reels social media</option><option>Film de prezentare</option><option>Eveniment</option>
@@ -202,13 +224,12 @@
     <div class="full actions">
       <button class="btn primary" data-send="wa">Trimite pe WhatsApp</button>
       <button class="btn" data-send="email">Trimite pe email</button>
-      <a class="btn" href="https://instagram.com/bagel.magy" target="_blank" rel="noopener">Instagram @bagel.magy</a>
     </div>
   </form>
 </section>
 
 <section class="faq" id="faq">
-  <h3>Întrebări frecvente</h3>
+  <h2>Întrebări frecvente</h2>
   <details><summary>Ce servicii oferă Magy Production?</summary>
     <p>Filmare și editare video în București: reels pentru social media, filme de prezentare și video pentru clinici, showroom-uri auto, restaurante și evenimente. Totul cap-coadă — concept, filmare, montaj și color grading.</p></details>
   <details><summary>Unde filmezi?</summary>
@@ -226,15 +247,24 @@
 </section>
 
 <footer class="site">
-  <a class="cta display" href="#contact">Contact <span class="arrow">→</span></a>
-  <nav class="niche-links mono" aria-label="Servicii pe domenii">
+    <nav class="niche-links" aria-label="Servicii pe domenii">
     <a href="/video-clinici/">Video clinici</a>
     <a href="/video-auto/">Video auto</a>
     <a href="/video-restaurante/">Video restaurante</a>
     <a href="/video-evenimente/">Video evenimente</a>
     <a href="/reels-branduri/">Reels branduri</a>
   </nav>
-  <div class="foot-row mono">
+  <nav class="niche-links work" aria-label="Branduri">
+    <a href="/lucrari/flanco/">Flanco</a>
+    <a href="/lucrari/autoklass/">Autoklass</a>
+    <a href="/lucrari/dr-smile/">Dr. Smile</a>
+    <a href="/lucrari/eclipsa/">Eclipsa</a>
+    <a href="/lucrari/bcs-performance/">BCS Performance</a>
+    <a href="/lucrari/la-rocca/">La Rocca</a>
+    <a href="/lucrari/dentalite/">Dentalite</a>
+    <a href="/lucrari/dj-dia/">DJ Dia</a>
+  </nav>
+  <div class="foot-row">
     <span>© 2026 Magy Production</span>
     <a href="/personal/">Site personal</a>
     <a href="https://instagram.com/bagel.magy" target="_blank" rel="noopener">@bagel.magy</a>
@@ -243,19 +273,10 @@
   </div>
 </footer>
 
-<script src="/assets/site.js"></script>
+<script src="/assets/site.js?v=7"></script>
 <script src="/assets/v4.js"></script>
-<script>
-/* sliderele cu poze (aceeași logică ca pe prima pagină) */
-document.querySelectorAll(".ba-card").forEach(card => {
-  const top = card.querySelector(".ba-top"), img = top.querySelector("img"), line = card.querySelector(".ba-line");
-  const setW = () => { img.style.width = card.clientWidth + "px"; }; setW(); addEventListener("resize", setW);
-  const setPos = x => { const r = card.getBoundingClientRect(); const p = Math.max(2, Math.min(98, (x - r.left) / r.width * 100)); top.style.width = p + "%"; line.style.left = p + "%"; };
-  let drag = false;
-  card.addEventListener("pointerdown", e => { drag = true; card.setPointerCapture(e.pointerId); setPos(e.clientX); });
-  card.addEventListener("pointermove", e => { if (drag) setPos(e.clientX); });
-  ["pointerup", "pointercancel"].forEach(ev => card.addEventListener(ev, () => drag = false));
-});
-</script>
+<script src="/assets/vendor/gsap.min.js"></script>
+<script src="/assets/vendor/ScrollTrigger.min.js"></script>
+<script src="/assets/v6.js?v=6"></script>
 </body>
 </html>

@@ -13,7 +13,6 @@ body{background:var(--ink)}
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 .navlinks a{font-family:var(--mono);font-size:11px;letter-spacing:.12em}
 .navlinks a b{color:var(--rec);font-weight:400;margin-right:6px}
-.logo i{color:var(--rec)}
 
 /* ---------- HERO: showreel pe tot ecranul ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#000}
