@@ -385,6 +385,17 @@ function drawQR(box, url){
   if (window.qrcode) return go();
   const s = document.createElement("script"); s.src = "/assets/vendor/qrcode.min.js"; s.onload = go; s.onerror = () => { box.hidden = true; }; document.head.appendChild(s);
 }
+/* ---------- MĂSURARE (fără cookie-uri) ----------
+   La prima apăsare pe WhatsApp, email sau telefon și la trimiterea formularului se încarcă ascuns o pagină goală din /masurare/.
+   Cloudflare o numără ca pe orice altă pagină, deci în Web Analytics apare câte un rând pentru fiecare fel de contact. */
+const counted = new Set();
+function count(what){
+  if (counted.has(what)) return; counted.add(what);
+  const f = document.createElement("iframe");
+  f.src = `/masurare/${what}/`; f.title = ""; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
+  f.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;border:0;opacity:0;pointer-events:none";
+  document.body.appendChild(f);
+}
 /* WhatsApp: pe telefon pornește direct aplicația; dacă după o clipă pagina e tot aici, apare panoul */
 function goWhatsApp(text){
   if (!touch || inApp) return openSheet("wa", text);
@@ -396,9 +407,11 @@ function goWhatsApp(text){
     if (!left && document.visibilityState === "visible") openSheet("wa", text, true); }, 1600);
 }
 document.addEventListener("click", e => {
-  const a = e.target.closest("a"); if (!a || "direct" in a.dataset || e.metaKey || e.ctrlKey) return;
-  if ("wa" in a.dataset || /^https:\/\/wa\.me\//.test(a.href)){ e.preventDefault(); goWhatsApp(a.dataset.wa || ""); }
-  else if (a.protocol === "mailto:"){ e.preventDefault(); openSheet("mail"); }
+  const a = e.target.closest("a"); if (!a) return;
+  if (a.protocol === "tel:") return count("telefon");
+  if ("direct" in a.dataset || e.metaKey || e.ctrlKey) return;
+  if ("wa" in a.dataset || /^https:\/\/wa\.me\//.test(a.href)){ e.preventDefault(); count("whatsapp"); goWhatsApp(a.dataset.wa || ""); }
+  else if (a.protocol === "mailto:"){ e.preventDefault(); count("email"); openSheet("mail"); }
 });
 
 /* ---------- FORMULAR BRIEF (fără server: compune mesaj WhatsApp / email) ---------- */
@@ -422,7 +435,7 @@ function initBrief(){
     b.addEventListener("click", e => {
       e.preventDefault();
       if (!form.reportValidity()) return;
-      const text = compose();
+      const text = compose(); count("formular");
       if (b.dataset.send === "wa") goWhatsApp(text); else openSheet("mail", text);
     });
   });
