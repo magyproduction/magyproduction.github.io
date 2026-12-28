@@ -3,6 +3,7 @@
 ::view-transition-group(lead){animation-duration:.7s;animation-timing-function:cubic-bezier(.7,0,.15,1)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}
 .page{--gap:clamp(110px,19vh,220px)}
+.nb{white-space:nowrap}
 
 /* ---------- prima imagine: montajul pe tot ecranul ---------- */
 .lead{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#000}

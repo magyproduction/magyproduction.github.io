@@ -13,7 +13,7 @@ else { gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileRe
 
 /* ---------- 1. RIG-UL ---------- */
 const film = $(".rigwrap"), reel = $(".reel"), zone = { film: false, acts: false, final: false };
-const immerse = (k, v) => { zone[k] = v; html.classList.toggle("immersed", zone.film || zone.acts || zone.final); };
+const immerse = (k, v) => { zone[k] = v; html.classList.toggle("immersed", Object.values(zone).some(Boolean)); };
 $("[data-play]").onclick = () => M.openVideo({ slug: "showreel", title: "Showreel 2026", cats: [], wide: true });
 const roll = () => reel.play().catch(() => {});       // showreelul se încarcă de la primul scroll, nu odată cu pagina
 if (!motion && !matchMedia("(prefers-reduced-motion: reduce)").matches) new IntersectionObserver(es => { es[es.length - 1].intersectionRatio > .1 ? roll() : reel.pause(); }, { threshold: [0, .12] }).observe(reel);
@@ -165,23 +165,89 @@ if (motion){
   ScrollTrigger.create({ trigger: wrap, start: "top 40%", end: "bottom 60%", onToggle: s => immerse("acts", s.isActive) });
 }
 
-/* serviciile: pe desktop apare un clip lângă cursor; click-ul deschide pagina serviciului (pe /en/ duce la formular și alege tipul) */
-{
-  const box = document.createElement("div"); box.className = "peek"; box.innerHTML = `<img alt=""><video muted loop playsinline></video>`; document.body.append(box);
-  const img = $("img", box), vid = $("video", box);
-  let x = 0, y = 0, tx = 0, ty = 0, raf = 0, t = 0;
-  const move = () => { x += (tx - x) * .2; y += (ty - y) * .2; box.style.transform = `translate3d(${x}px,${y}px,0)`; raf = Math.abs(tx - x) + Math.abs(ty - y) > .3 ? requestAnimationFrame(move) : 0; };
-  const aim = e => { const w = box.offsetWidth, h = box.offsetHeight; tx = e.clientX + 26 + w > innerWidth ? e.clientX - w - 26 : e.clientX + 26; ty = clamp(e.clientY - h * .5, 12, innerHeight - h - 12); if (!raf) raf = requestAnimationFrame(move); };
-  $$(".offer a").forEach(a => {
-    const v = byId(a.dataset.clip); if (!v) return;
-    if (canHover){
-      a.addEventListener("pointerenter", e => { const was = box.classList.contains("on"); aim(e); if (!was){ x = tx; y = ty; } img.src = `/assets/posters/${v.slug}.webp`; vid.style.opacity = 0; box.classList.add("on");
-        clearTimeout(t); t = setTimeout(() => { vid.src = `/videos/m/${v.slug}.mp4`; vid.onplaying = () => { vid.style.opacity = 1; }; vid.play().catch(() => {}); }, 130); });
-      a.addEventListener("pointermove", aim, { passive: true });
-      a.addEventListener("pointerleave", () => { clearTimeout(t); box.classList.remove("on"); vid.pause(); });
-    }
-    a.addEventListener("click", () => { if (a.hash) $("form.brief").tip.value = a.dataset.tip; box.classList.remove("on"); vid.pause(); });
+/* ---------- 2b. FILMELE: unul câte unul, pe tot ecranul; între ele se închid și se deschid benzile de cinema ---------- */
+const reelGrid = $("#filme .films");
+if (motion && reelGrid){
+  const NAME = { "eclipsa-film": "Eclipsa Snagov", kinetolin: "Kinetolin", "bks-cine": "BKS", "siri-im-back": "Siri, I’m Back" };
+  const list = reelGrid.dataset.films.split(",").map(byId).filter(Boolean), N = list.length, label = v => NAME[v.slug] || (typeof v.title === "object" ? v.title.ro : v.title);
+  const wrap = document.createElement("div"); wrap.className = "cine"; wrap.style.setProperty("--n", N);
+  wrap.innerHTML = `<div class="cine-stage"><div class="cine-frame"><div class="cine-view"></div><div class="cine-caps"></div><nav class="cine-bar" aria-label="${EN ? "Films" : "Filme"}"></nav></div></div>`;
+  reelGrid.after(wrap);
+  const frame = $(".cine-frame", wrap), view = $(".cine-view", wrap), bar = $(".cine-bar", wrap);
+  const films = list.map((v, i) => {
+    const pic = document.createElement("div"), cap = document.createElement("div"), b = document.createElement("button"); pic.className = "pic"; cap.className = "cap"; b.type = "button";
+    pic.innerHTML = `<img alt="" loading="lazy">`;
+    cap.innerHTML = `<h3><span></span></h3><div class="row"><button class="btn" type="button">${EN ? "Watch the film" : "Vezi filmul"}</button><span class="len">${Math.floor(v.d / 60)}:${String(v.d % 60).padStart(2, "0")}</span></div>`;
+    $("h3 span", cap).textContent = label(v); const go = $(".btn", cap); go.setAttribute("aria-label", `${go.textContent} ${label(v)}`); go.onclick = () => M.openVideo(v);
+    b.innerHTML = `<span></span><i></i>`; $("span", b).textContent = label(v);
+    b.onclick = () => scrollTo({ top: scrollY + wrap.getBoundingClientRect().top + (wrap.offsetHeight - innerHeight) * (i + .5) / N, behavior: "instant" });
+    view.append(pic); $(".cine-caps", wrap).append(cap); bar.append(b);
+    const f = { pic, cap, b, fill: $("i", b), vid: null };
+    f.dress = () => { $("img", pic).src = `/assets/posters/${m()}film-${v.slug}.webp`; if (f.vid){ f.vid.remove(); f.vid = null; } }; f.dress();
+    f.load = () => { if (f.vid) return; const x = f.vid = document.createElement("video"); x.muted = x.loop = x.playsInline = true; x.preload = "auto"; x.src = `/videos/${m()}film-${v.slug}.mp4`; x.addEventListener("playing", () => x.classList.add("on")); pic.append(x); };
+    f.play = () => { f.load(); f.vid.play().catch(() => {}); }; f.stop = () => { if (f.vid) f.vid.pause(); };
+    return f;
   });
+  let shown = 0, want = 0, live = false; const lid = { k: 0 };                                       // k = 0 deschis, 1 = benzile s-au atins
+  const draw = () => { view.style.clipPath = lid.k > .001 ? `inset(${(lid.k * 50).toFixed(2)}% 0)` : ""; };
+  const title = (f, on) => { const s = $("h3 span", f.cap), r = $(".row", f.cap); gsap.killTweensOf([s, r]);
+    if (on){ gsap.set(f.cap, { autoAlpha: 1 }); gsap.fromTo(s, { yPercent: 112 }, { yPercent: 0, duration: .8, ease: "expo.out" }); gsap.fromTo(r, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .5, delay: .12, ease: "power3.out" }); }
+    else { gsap.to(s, { yPercent: -112, duration: .26, ease: "power2.in" }); gsap.to(r, { autoAlpha: 0, duration: .16 }); } };
+  const openLid = () => gsap.to(lid, { k: 0, duration: .85, ease: "expo.out", overwrite: true, onUpdate: draw });
+  const swap = () => { const a = films[shown], b = films[want]; a.stop(); a.pic.style.visibility = "hidden"; gsap.set(a.cap, { autoAlpha: 0 }); shown = want; b.pic.style.visibility = "visible"; if (live) b.play();
+    gsap.fromTo(b.pic, { scale: 1.09 }, { scale: 1, duration: 1.1, ease: "expo.out", overwrite: true }); title(b, true); openLid(); };
+  const go = n => { if (n === want) return; const was = want; want = n; films[was].b.classList.remove("on"); films[n].b.classList.add("on");
+    [n, n + 1, n - 1].forEach(k => films[k] && films[k].load());
+    if (n === shown){ title(films[n], true); openLid(); return; }                                      // te-ai răzgândit înainte să se închidă
+    if (was === shown) title(films[shown], false);
+    gsap.to(lid, { k: 1, duration: .34 * (1 - lid.k) + .02, ease: "power2.in", overwrite: true, onUpdate: draw, onComplete: swap }); };
+  films.forEach((f, i) => { f.pic.style.visibility = i ? "hidden" : "visible"; gsap.set(f.cap, { autoAlpha: i ? 0 : 1 }); }); films[0].b.classList.add("on");
+  ScrollTrigger.create({ trigger: wrap, start: "top top", end: "bottom bottom", onUpdate: s => { const p = s.progress * N; films.forEach((f, i) => { f.fill.style.transform = `scaleX(${clamp(p - i).toFixed(4)})`; }); go(Math.min(N - 1, Math.floor(p))); } });
+  const side = () => innerWidth < innerHeight ? 7 : 15;
+  gsap.fromTo(frame, { clipPath: () => `inset(0% ${side()}% 0% ${side()}% round 32px)` }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: wrap, start: "top 88%", end: "top top", scrub: true, invalidateOnRefresh: true } });
+  M.upright.addEventListener("change", () => { films.forEach(f => f.dress()); if (live) films[shown].play(); });
+  new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) films[want].load(); }, { rootMargin: "90% 0px" }).observe(wrap);
+  new IntersectionObserver(es => { live = es[es.length - 1].isIntersecting; live ? films[shown].play() : films[shown].stop(); }).observe($(".cine-stage", wrap));
+  ScrollTrigger.create({ trigger: wrap, start: "top 40%", end: "bottom 60%", onToggle: s => immerse("cine", s.isActive) });
+}
+
+/* serviciile: clipul serviciului curge în spate și se deschide din rândul lui; rândurile se schimbă singure cât sunt pe ecran, iar mouse-ul preia comanda.
+   Click-ul deschide pagina serviciului, care începe cu același clip (pe /en/ duce la formular și alege tipul) */
+{
+  const sec = $("#servicii"), rows = $$(".offer a"), bg = document.createElement("div"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, HOLD = 5200;
+  bg.className = "offer-bg"; bg.setAttribute("aria-hidden", "true"); sec.prepend(bg);
+  const S = rows.map(a => {
+    const k = a.dataset.trio, pic = document.createElement("div"), fill = document.createElement("i"); pic.className = "pic" + (k === "film" ? " wide" : ""); pic.innerHTML = `<img alt="" loading="lazy">`; fill.className = "fill"; a.prepend(fill); bg.append(pic);
+    const s = { a, pic, fill, vid: null, run: null };
+    s.dress = () => { $("img", pic).src = `/assets/posters/${m()}trio-${k}.webp`; if (s.vid){ s.vid.remove(); s.vid = null; } }; s.dress();
+    s.load = () => { if (s.vid || calm) return; const v = s.vid = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.preload = "auto"; v.src = `/videos/${m()}trio-${k}.mp4`; v.addEventListener("playing", () => v.classList.add("on")); pic.append(v); };
+    s.play = () => { s.load(); if (s.vid) s.vid.play().catch(() => {}); }; s.stop = () => { if (s.vid) s.vid.pause(); };
+    s.hide = () => { s.stop(); pic.style.visibility = "hidden"; if (s.run){ s.run.onfinish = null; s.run.cancel(); s.run = null; } };
+    return s;
+  });
+  let cur = 0, stack = [S[0]], live = false, held = false, clock = null;                               // stack: clipul de jos ține ecranul, cele de deasupra încă se deschid
+  S.forEach((s, i) => { if (i) s.pic.style.visibility = "hidden"; }); rows[0].classList.add("on");
+  const tick = () => { if (clock){ clock.onfinish = null; clock.cancel(); clock = null; } if (calm) return;
+    clock = S[cur].fill.animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: HOLD, fill: "both" });
+    if (held || !live) held ? clock.finish() : clock.pause(); else clock.onfinish = () => show((cur + 1) % S.length); };
+  function show(n){
+    if (n === cur) return; rows[cur].classList.remove("on"); rows[n].classList.add("on"); cur = n; const s = S[n], at = stack.indexOf(s);
+    if (at >= 0) stack.splice(at + 1).reverse().forEach(x => { if (!x.run) return x.hide(); x.run.onfinish = () => x.hide(); x.run.reverse(); });         // e încă dedesubt: cele de deasupra se închid la loc
+    else {
+      if (s.run) s.hide(); stack.push(s); stack.forEach((x, i) => { x.pic.style.zIndex = i; }); s.pic.style.visibility = "visible";
+      const r = s.a.getBoundingClientRect(), b = bg.getBoundingClientRect(), settle = () => { const i = stack.indexOf(s); if (i < 0) return; stack.splice(0, i).forEach(x => x.hide()); if (s.run){ s.run.cancel(); s.run = null; } };
+      if (calm) settle(); else { s.run = s.pic.animate([{ clipPath: `inset(${r.top - b.top}px 0px ${b.bottom - r.bottom}px 0px)` }, { clipPath: "inset(0px 0px 0px 0px)" }], { duration: 950, easing: "cubic-bezier(.16,1,.3,1)", fill: "both" }); s.run.onfinish = settle; }
+    }
+    if (live){ s.play(); S[(n + 1) % S.length].load(); } tick();
+  }
+  if (canHover){ rows.forEach((a, i) => a.addEventListener("pointerenter", () => { held = true; show(i); tick(); })); $(".offer").addEventListener("pointerleave", () => { held = false; tick(); }); }
+  rows.forEach((a, i) => { a.addEventListener("focus", () => { if (a.matches(":focus-visible")){ held = true; show(i); tick(); } }); a.addEventListener("blur", () => { held = false; tick(); });
+    a.addEventListener("click", e => { if (a.hash){ $("form.brief").tip.value = a.dataset.tip; return; } if (e.metaKey || e.ctrlKey || e.shiftKey || calm) return;
+      const st = document.createElement("style"); st.id = "vt"; st.textContent = "@view-transition{navigation:auto}"; document.head.append(st); show(i); S[i].pic.style.viewTransitionName = "lead"; }); });   // clipul din spate devine prima imagine a paginii
+  addEventListener("pageshow", e => { if (!e.persisted) return; const st = $("#vt"); if (st) st.remove(); S.forEach(s => { s.pic.style.viewTransitionName = ""; }); });
+  addEventListener("pageswap", e => { const v = e.viewTransition; if (v) [v.ready, v.finished].forEach(p => p.catch(() => {})); });
+  M.upright.addEventListener("change", () => { S.forEach(s => s.dress()); if (live) S[cur].play(); });
+  new IntersectionObserver(es => { live = es[es.length - 1].isIntersecting; if (live){ S[cur].play(); S[(cur + 1) % S.length].load(); } else S.forEach(s => s.stop()); tick(); }, { threshold: .35 }).observe(sec);
 }
 
 /* ---------- 3. CULOARE: linia trece peste toate cadrele (M.sweep e în v4.js) ---------- */
