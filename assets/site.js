@@ -296,21 +296,24 @@ function hideWa(a){
   const narrow = matchMedia("(max-width:820px)"); let y = scrollY;
   addEventListener("scroll", () => { const d = scrollY - y; if (Math.abs(d) < 10) return; y = scrollY; put("down", narrow.matches && d > 0 && y > innerHeight * .3); }, { passive: true });
 }
-/* sfârșitul paginii: întâi marginile albastre, apoi lampa caldă din spate, la urmă lumina din față; pe desktop marginile răspund puțin la mouse */
+/* sfârșitul paginii: triunghiul de play se întoarce, vin barele de pauză și se face M-ul. Filmul se încarcă abia când te apropii și
+   pornește când se vede; dacă nu poate porni (economisire de baterie, de date, mișcare redusă), rămâne poza cu M-ul gata făcut */
 function initScene(){
-  const foot = document.querySelector("footer.lit"), L = foot ? [...foot.querySelectorAll("[data-light]")] : [];
-  if (!L.length || reduceMotion) return;
-  const R = { rim: [.3, .62], lamp: [.5, .93], key: [.74, .98] }, now = L.map(() => 0); let raf = 0, mx = 0, last = 0;
-  const step = t => {
-    const r = foot.getBoundingClientRect(), p = (innerHeight - r.top) / r.height, k = 1 - Math.exp(-Math.min(64, t - last || 16) / 130); last = t; let move = false;
-    L.forEach((el, i) => { const id = el.dataset.light, [a, b] = R[id]; let v = Math.max(0, Math.min(1, (p - a) / (b - a))); v = v * v * (3 - 2 * v);
-      if (id === "rim") v *= 1 - .4 * Math.max(0, -mx); if (id === "key") v *= 1 - .4 * Math.max(0, mx);
-      now[i] += (v - now[i]) * k; if (Math.abs(v - now[i]) > .002) move = true; else now[i] = v; el.style.opacity = now[i].toFixed(3); });
-    raf = move ? requestAnimationFrame(step) : 0;
+  const foot = document.querySelector("footer.lit"), box = foot && foot.querySelector(".scene");
+  if (!box || reduceMotion || (navigator.connection && navigator.connection.saveData)) return;
+  const tall = matchMedia("(orientation:portrait)"); let v = null, seen = false;
+  const still = () => { box.classList.remove("viu"); if (v){ v.remove(); v = null; } };
+  const play = () => { if (v && seen && v.paused && !v.ended) v.play().catch(e => { if (e.name === "NotAllowedError") still(); }); };
+  const load = () => {
+    still(); v = document.createElement("video");
+    v.muted = v.playsInline = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); v.preload = "auto"; v.tabIndex = -1; v.disableRemotePlayback = true;
+    v.addEventListener("error", still); v.addEventListener("canplay", play);
+    v.src = tall.matches ? "/videos/m-inalt.mp4" : "/videos/m-lat.mp4"; box.classList.add("viu"); box.appendChild(v);
   };
-  const wake = () => { if (!raf){ last = 0; raf = requestAnimationFrame(step); } };
-  new IntersectionObserver(es => { const on = es[es.length - 1].isIntersecting; (on ? addEventListener : removeEventListener)("scroll", wake, { passive: true }); wake(); }).observe(foot);
-  if (canHover) foot.addEventListener("pointermove", e => { mx = e.clientX / innerWidth * 2 - 1; wake(); }, { passive: true });
+  const near = new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting){ near.disconnect(); load(); } }, { rootMargin: "90% 0px" }); near.observe(foot);
+  /* pornește când partea cu M-ul e aproape toată pe ecran; după ce ai plecat de tot de la el, o ia de la capăt */
+  new IntersectionObserver(es => { const r = es[es.length - 1].intersectionRatio; seen = r >= .55; if (seen) play(); else if (v && !r){ v.pause(); v.currentTime = 0; } }, { threshold: [0, .55] }).observe(box);
+  tall.addEventListener("change", () => { if (v) load(); });
 }
 function initContactBits(){
   if (CONFIG.whatsapp && !document.querySelector(".wa")){

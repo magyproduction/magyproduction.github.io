@@ -256,12 +256,12 @@ html:not(.motion) .reel-end{bottom:24px}
 .home .niche-links a:hover,.home .foot-row a:hover{color:var(--fg)}
 /* sfârșitul paginii: M-ul din metal, desenat o dată pentru fiecare lumină; site.js le aprinde pe rând cât cobori */
 .home footer.lit{position:relative;isolation:isolate;overflow:hidden;margin-top:clamp(70px,12vh,140px);padding-top:66vh;padding-top:66svh;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;background:#000}
-.lit .scene{position:absolute;inset:0 0 auto;height:100vh;height:100svh;z-index:-1;isolation:isolate;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
+.lit .scene{position:absolute;inset:0 0 auto;height:100vh;height:100svh;z-index:-1;isolation:isolate;-webkit-mask-image:linear-gradient(transparent,#000 12%);mask-image:linear-gradient(transparent,#000 12%)}
 .lit .scene::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(to top,#000 6%,rgba(0,0,0,.62) 50%,rgba(0,0,0,0))}
-.lit .scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;mix-blend-mode:screen}
+.lit .scene img,.lit .scene video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%}.lit .scene.viu img{visibility:hidden}
 .lit .niche-links{margin-top:0}.lit .niche-links.work{margin-top:12px}
 .lit .foot-row{margin-top:clamp(22px,4vh,40px);border-top-color:rgba(255,255,255,.16)}
 .home .lit .niche-links a,.home .lit .foot-row a,.home .lit .foot-row span{color:#c4c4ca}
 @media(orientation:landscape) and (max-height:520px){.home footer.lit{padding-top:84vh;padding-top:84svh}}
-@media(orientation:portrait){.home footer.lit{padding-top:69vh;padding-top:69svh}.lit .scene img{object-position:50% 50%}.lit .niche-links{gap:12px 20px}}
+@media(orientation:portrait){.home footer.lit{padding-top:69vh;padding-top:69svh}.lit .scene img,.lit .scene video{object-position:50% 50%}.lit .niche-links{gap:12px 20px}}
 @media(prefers-reduced-transparency:reduce){.home .topbar.scrolled{background:#000;backdrop-filter:none;-webkit-backdrop-filter:none}}
