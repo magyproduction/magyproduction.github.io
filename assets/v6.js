@@ -165,7 +165,7 @@ if (motion){
   ScrollTrigger.create({ trigger: wrap, start: "top 40%", end: "bottom 60%", onToggle: s => immerse("acts", s.isActive) });
 }
 
-/* ---------- 2b. FILMELE: unul câte unul, pe tot ecranul; între ele se închid și se deschid benzile de cinema ---------- */
+/* ---------- 2b. FILMELE: unul câte unul, pe tot ecranul; între ele trece triunghiul de sticlă din logo ---------- */
 const reelGrid = $("#filme .films");
 if (motion && reelGrid){
   const NAME = { "eclipsa-film": "Eclipsa Snagov", kinetolin: "Kinetolin", "bks-cine": "BKS", "siri-im-back": "Siri, I’m Back" };
@@ -188,26 +188,44 @@ if (motion && reelGrid){
     f.play = () => { f.load(); f.vid.play().catch(() => {}); }; f.stop = () => { if (f.vid) f.vid.pause(); };
     return f;
   });
-  let shown = 0, want = 0, live = false; const lid = { k: 0 };                                       // k = 0 deschis, 1 = benzile s-au atins
+  let shown = 0, want = 0, says = 0, live = false, gl = null, pass = null; const lid = { k: 0 };                          // k = 0 deschis, 1 = benzile s-au atins
   const draw = () => { view.style.clipPath = lid.k > .001 ? `inset(${(lid.k * 50).toFixed(2)}% 0)` : ""; };
-  const title = (f, on) => { const s = $("h3 span", f.cap), r = $(".row", f.cap); gsap.killTweensOf([s, r]);
-    if (on){ gsap.set(f.cap, { autoAlpha: 1 }); gsap.fromTo(s, { yPercent: 112 }, { yPercent: 0, duration: .8, ease: "expo.out" }); gsap.fromTo(r, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .5, delay: .12, ease: "power3.out" }); }
-    else { gsap.to(s, { yPercent: -112, duration: .26, ease: "power2.in" }); gsap.to(r, { autoAlpha: 0, duration: .16 }); } };
   const openLid = () => gsap.to(lid, { k: 0, duration: .85, ease: "expo.out", overwrite: true, onUpdate: draw });
-  const swap = () => { const a = films[shown], b = films[want]; a.stop(); a.pic.style.visibility = "hidden"; gsap.set(a.cap, { autoAlpha: 0 }); shown = want; b.pic.style.visibility = "visible"; if (live) b.play();
-    gsap.fromTo(b.pic, { scale: 1.09 }, { scale: 1, duration: 1.1, ease: "expo.out", overwrite: true }); title(b, true); openLid(); };
-  const go = n => { if (n === want) return; const was = want; want = n; films[was].b.classList.remove("on"); films[n].b.classList.add("on");
+  /* un singur titlu pe ecran: întâi pleacă cel vechi, apoi vine cel nou (-1 = niciunul) */
+  const say = n => { if (n === says) return; const off = films[says], on = films[n]; says = n;
+    if (off){ const s = $("h3 span", off.cap), r = $(".row", off.cap); gsap.killTweensOf([s, r]); gsap.to(s, { yPercent: -112, duration: .26, ease: "power2.in", onComplete: () => gsap.set(off.cap, { autoAlpha: 0 }) }); gsap.to(r, { autoAlpha: 0, duration: .16 }); }
+    if (on){ const s = $("h3 span", on.cap), r = $(".row", on.cap); gsap.killTweensOf([s, r]); gsap.set(on.cap, { autoAlpha: 1 }); gsap.fromTo(s, { yPercent: 112 }, { yPercent: 0, duration: .8, ease: "expo.out" }); gsap.fromTo(r, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .5, delay: .12, ease: "power3.out" }); } };
+  const cut = n => { const a = films[shown], b = films[n]; if (n !== shown){ a.stop(); a.pic.style.visibility = "hidden"; } b.pic.style.visibility = "visible"; shown = n; if (live) b.play(); };
+
+  /* între filme trece triunghiul de sticlă din logo, iar prin el se vede filmul următor (sticla.js). Până se încarcă, sau dacă placa video nu duce, se închid și se deschid benzile de cinema */
+  const glass = document.createElement("canvas"), LAST = .975; glass.className = "sticla"; glass.setAttribute("aria-hidden", "true"); view.append(glass);
+  glass.addEventListener("webglcontextlost", () => { gl = null; if (pass) endPass(true); });
+  const still = f => { const i = $("img", f.pic); return f.vid && f.vid.classList.contains("on") && f.vid.readyState > 1 ? f.vid : i.complete && i.naturalWidth ? i : null; };      // coperta e chiar primul cadru al filmului
+  const step = (t, dt) => { const { from, to, dir } = pass, p = pass.p = clamp(pass.p + pass.v * Math.min(dt, 50) / 1150), over = p > LAST, s = still(films[to]); pass.ms += dt; pass.n++;
+    say(pass.v > 0 ? (p > .72 ? to : -1) : p < .4 ? from : -1);
+    films[from].pic.style.visibility = over ? "hidden" : "visible"; films[to].pic.style.visibility = over ? "visible" : "hidden";
+    if (p >= 1 || p <= 0 || !s || !gl || !gl.deseneaza(p, dir, s, 1 - clamp((p - LAST) / (1 - LAST)))) endPass(p > 0); };
+  function startPass(n){ if (!still(films[n])) return false; gsap.set(films[n].pic, { scale: 1 }); films[n].play(); gl.masoara(); gl.curata(); glass.style.visibility = "visible"; pass = { from: shown, to: n, dir: n > shown ? 1 : -1, p: 0, v: 1, ms: 0, n: 0 }; gsap.ticker.add(step); return true; }
+  function endPass(ok){ const { from, to, ms, n } = pass, was = ok ? from : to, avg = ms / n; gsap.ticker.remove(step); pass = null; glass.style.visibility = "hidden"; films[was].stop(); films[was].pic.style.visibility = "hidden"; shown = ok ? to : from; cut(shown); say(shown);
+    if (n > 12 && avg > 21){ let k = 0, rest = 0; const q = (t, dt) => { rest += dt; if (++k < 24) return; gsap.ticker.remove(q); if (!pass && gl && avg > rest / k * 1.4 && !gl.coboara() && avg > 45) gl = null; }; gsap.ticker.add(q); }                 // a mers greu: data viitoare mai puține probe
+    if (want !== shown){ const w = want; want = shown; go(w); } }
+
+  function go(n){ if (n === want) return; films[want].b.classList.remove("on"); films[n].b.classList.add("on"); want = n;
     [n, n + 1, n - 1].forEach(k => films[k] && films[k].load());
-    if (n === shown){ title(films[n], true); openLid(); return; }                                      // te-ai răzgândit înainte să se închidă
-    if (was === shown) title(films[shown], false);
-    gsap.to(lid, { k: 1, duration: .34 * (1 - lid.k) + .02, ease: "power2.in", overwrite: true, onUpdate: draw, onComplete: swap }); };
+    if (!live){ if (pass) endPass(true); cut(n); say(n); return; }                                      // nu e pe ecran: fără trecere
+    if (pass){ pass.v = n === pass.to ? 1 : n === pass.from ? -1.5 : 2.6; return; }                    // te-ai răzgândit pe drum: se întoarce sau se grăbește
+    if (gl && !lid.k && n !== shown && startPass(n)) return;
+    if (n === shown){ say(n); openLid(); return; }
+    say(-1); gsap.to(lid, { k: 1, duration: .34 * (1 - lid.k) + .02, ease: "power2.in", overwrite: true, onUpdate: draw, onComplete: () => { cut(want); gsap.fromTo(films[want].pic, { scale: 1.09 }, { scale: 1, duration: 1.1, ease: "expo.out", overwrite: true }); say(want); openLid(); } }); }
+  const prep = () => { if (prep.on) return; prep.on = 1; const s = document.createElement("script"); s.src = "/assets/sticla.js?v=1"; s.onload = () => (window.requestIdleCallback || setTimeout)(async () => { gl = await M.sticla(glass); }); document.head.append(s); };
   films.forEach((f, i) => { f.pic.style.visibility = i ? "hidden" : "visible"; gsap.set(f.cap, { autoAlpha: i ? 0 : 1 }); }); films[0].b.classList.add("on");
   ScrollTrigger.create({ trigger: wrap, start: "top top", end: "bottom bottom", onUpdate: s => { const p = s.progress * N; films.forEach((f, i) => { f.fill.style.transform = `scaleX(${clamp(p - i).toFixed(4)})`; }); go(Math.min(N - 1, Math.floor(p))); } });
   const side = () => innerWidth < innerHeight ? 7 : 15;
   gsap.fromTo(frame, { clipPath: () => `inset(0% ${side()}% 0% ${side()}% round 32px)` }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: wrap, start: "top 88%", end: "top top", scrub: true, invalidateOnRefresh: true } });
-  M.upright.addEventListener("change", () => { films.forEach(f => f.dress()); if (live) films[shown].play(); });
-  new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) films[want].load(); }, { rootMargin: "90% 0px" }).observe(wrap);
-  new IntersectionObserver(es => { live = es[es.length - 1].isIntersecting; live ? films[shown].play() : films[shown].stop(); }).observe($(".cine-stage", wrap));
+  M.upright.addEventListener("change", () => { if (pass) endPass(true); films.forEach(f => f.dress()); if (live) films[shown].play(); });
+  addEventListener("resize", () => { if (pass) gl.masoara(); });
+  new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ films[want].load(); prep(); } }, { rootMargin: "90% 0px" }).observe(wrap);
+  new IntersectionObserver(es => { live = es[es.length - 1].isIntersecting; if (live) return films[shown].play(); if (pass) endPass(true); films[shown].stop(); glass.width = glass.height = 2; }).observe($(".cine-stage", wrap));
   ScrollTrigger.create({ trigger: wrap, start: "top 40%", end: "bottom 60%", onToggle: s => immerse("cine", s.isActive) });
 }
 
