@@ -1,6 +1,6 @@
 /* Magy Production — tranziția „Magy Sticla”: triunghiul de sticlă din logo trece prin fața filmului, iar prin el se vede filmul următor.
    Aceleași calcule de raze ca în tranziția pentru DaVinci Resolve, făcute pe placa video, doar cât ține trecerea.
-   Magy.sticla(canvas) → Promise cu { deseneaza(p, sens, sursa), curata() } sau null, dacă placa video nu duce. */
+   Magy.sticla(canvas) → Promise cu { deseneaza(p, sens, sursa, opacitate, cât se mișcă), curata() } sau null, dacă placa video nu duce. */
 (() => {
 const M = window.Magy; if (!M) return;
 const VS = `#version 300 es
@@ -86,9 +86,9 @@ M.sticla = async canvas => {
   const tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); [[gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT], [gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]].forEach(([k, v]) => gl.texParameteri(gl.TEXTURE_2D, k, v));
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([20, 20, 24, 255]));
   let ns = 4, fa = 16 / 9, sus = null, cand = -1, k = 0;
-  const cadru = (p, sens, W, H, opac = 1) => {
-    const m = Math.min(W, H), lat = .5 * W / m, plin = .44 * Math.min(1, 1.9 * m / Math.max(W, H)), dp = .012 * trece(0, .04, p) * trece(1, .96, p), x = poz(sat(p - dp), lat, sens, plin), y = poz(sat(p + dp), lat, sens, plin);
-    const fw = W / H > fa ? W : H * fa, ap = 1 - trece(.86, .985, p); k = (k + .381966) % 1;
+  const cadru = (p, sens, W, H, opac = 1, misc = 1) => {                  // misc: urma de mișcare, 0 = sticla stă pe loc
+    const m = Math.min(W, H), lat = .5 * W / m, plin = .44 * Math.min(1, 1.9 * m / Math.max(W, H)), dp = .012 * misc * trece(0, .04, p) * trece(1, .96, p), x = poz(sat(p - dp), lat, sens, plin), y = poz(sat(p + dp), lat, sens, plin);
+    const fw = W / H > fa ? W : H * fa, ap = 1 - trece(.86, .985, p); k = misc ? (k + .381966) % 1 : .5;
     gl.viewport(0, 0, W, H); gl.uniform2f(u.R, W, H); gl.uniform2f(u.K, m / fw, -m * fa / fw); gl.uniform1i(u.N, ns); gl.uniform4f(u.S, ap, trece(0, .12, p) * trece(1, .85, p), opac, k);
     gl.uniformMatrix3fv(u.A, false, x.m); gl.uniformMatrix3fv(u.B, false, y.m); gl.uniform3fv(u.a, x.t); gl.uniform3fv(u.b, y.t); gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
@@ -100,10 +100,10 @@ M.sticla = async canvas => {
   const api = {
     ms, get treapta(){ return treapta; }, coboara(){ return treapta > 0 ? (treapta--, true) : false; },
     masoara(){ const r = canvas.parentElement.getBoundingClientRect(), [s, mp] = TREPTE[treapta], d = Math.min(devicePixelRatio || 1, 2, Math.sqrt(mp * 1e6 / (r.width * r.height))), w = Math.round(r.width * d), h = Math.round(r.height * d); ns = s; if (canvas.width !== w || canvas.height !== h){ canvas.width = w; canvas.height = h; } },
-    deseneaza(p, sens, sursa, opac){
+    deseneaza(p, sens, sursa, opac, misc){
       const film = sursa.tagName === "VIDEO", t = film ? sursa.currentTime : 0;
       if (sursa !== sus || t !== cand){ try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, sursa); fa = film ? sursa.videoWidth / sursa.videoHeight : sursa.naturalWidth / sursa.naturalHeight; sus = sursa; cand = t; } catch (e) { return false; } }
-      cadru(p, sens, canvas.width, canvas.height, opac); return !gl.isContextLost();
+      cadru(p, sens, canvas.width, canvas.height, opac, misc); return !gl.isContextLost();
     },
     curata(){ gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); },
   };

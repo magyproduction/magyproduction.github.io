@@ -217,7 +217,7 @@ if (motion && reelGrid){
     if (gl && !lid.k && n !== shown && startPass(n)) return;
     if (n === shown){ say(n); openLid(); return; }
     say(-1); gsap.to(lid, { k: 1, duration: .34 * (1 - lid.k) + .02, ease: "power2.in", overwrite: true, onUpdate: draw, onComplete: () => { cut(want); gsap.fromTo(films[want].pic, { scale: 1.09 }, { scale: 1, duration: 1.1, ease: "expo.out", overwrite: true }); say(want); openLid(); } }); }
-  const prep = () => { if (prep.on) return; prep.on = 1; const s = document.createElement("script"); s.src = "/assets/sticla.js?v=1"; s.onload = () => (window.requestIdleCallback || setTimeout)(async () => { gl = await M.sticla(glass); }); document.head.append(s); };
+  const prep = () => { if (prep.on) return; prep.on = 1; const s = document.createElement("script"); s.src = "/assets/sticla.js?v=2"; s.onload = () => (window.requestIdleCallback || setTimeout)(async () => { gl = await M.sticla(glass); }); document.head.append(s); };
   films.forEach((f, i) => { f.pic.style.visibility = i ? "hidden" : "visible"; gsap.set(f.cap, { autoAlpha: i ? 0 : 1 }); }); films[0].b.classList.add("on");
   ScrollTrigger.create({ trigger: wrap, start: "top top", end: "bottom bottom", onUpdate: s => { const p = s.progress * N; films.forEach((f, i) => { f.fill.style.transform = `scaleX(${clamp(p - i).toFixed(4)})`; }); go(Math.min(N - 1, Math.floor(p))); } });
   const side = () => innerWidth < innerHeight ? 7 : 15;
