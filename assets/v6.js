@@ -101,6 +101,9 @@ if (motion){
   document.body.appendChild(s);
 }
 
+/* cât scroll primește fiecare din cele N bucăți ale unei secțiuni prinse: prima (a) și ultima (z) se văd și cât intră sau iese secțiunea, așa că iau mai puțin; restul se împarte egal */
+const share = (N, a, z) => { const U = N - 2 + a + z; return { at: p => { const x = p * U; return x < a ? x / a : x > U - z ? N - 1 + (x - U + z) / z : x - a + 1; }, mid: i => (i ? i < N - 1 ? i - .5 + a : U - z / 2 : a / 2) / U }; };
+
 /* ---------- 2. CLIENȚII ---------- */
 const acts = $$(".act"), stage = $(".acts-stage"), m = () => M.upright.matches ? "m/" : "";
 acts.forEach((a, i) => {
@@ -120,11 +123,11 @@ acts.forEach((a, i) => {
 M.upright.addEventListener("change", () => acts.forEach(a => { const on = a.vid && !a.vid.paused; a.dress(); if (on) a.play(); }));
 
 if (motion){
-  const wrap = $(".acts"), N = acts.length, flash = document.createElement("div"), tray = document.createElement("div");
+  const wrap = $(".acts"), N = acts.length, loc = share(N, .5, .6), flash = document.createElement("div"), tray = document.createElement("div");
   flash.className = "flash"; tray.className = "tray"; tray.innerHTML = `<div class="track"></div><i class="head"></i>`; stage.append(flash, tray);
   const track = $(".track", tray), head = $(".head", tray);
   const blocks = acts.map((a, i) => { const b = document.createElement("button"); b.type = "button"; b.innerHTML = `<span>${$("h3", a).textContent}</span>`; track.append(b);
-    b.onclick = () => { const r = wrap.getBoundingClientRect(), y = scrollY + r.top + (wrap.offsetHeight - innerHeight) * (i + .5) / N; scrollTo({ top: y, behavior: "instant" }); }; return b; });
+    b.onclick = () => { const r = wrap.getBoundingClientRect(), y = scrollY + r.top + (wrap.offsetHeight - innerHeight) * loc.mid(i); scrollTo({ top: y, behavior: "instant" }); }; return b; });
   let cur = 0, cut = null, live = false, prog = 0;
   const others = k => acts.forEach((a, i) => { if (i !== k){ a.style.visibility = "hidden"; a.stop(); } });
   const clear = a => { const pic = $(".pic", a); gsap.killTweensOf([pic, $("h3 span", a), $(".row", a)]); gsap.set(pic, { clearProps: "transform,clipPath" }); };
@@ -158,7 +161,7 @@ if (motion){
   const measure = () => { centred = matchMedia("(max-aspect-ratio:1/1)").matches; trackW = track.scrollWidth; trayW = tray.clientWidth; head.style.transform = track.style.transform = ""; place(); };
   const place = () => { if (centred) track.style.transform = `translate3d(${-prog * trackW}px,0,0)`; else head.style.transform = `translate3d(${prog * trayW}px,0,0)`; };
   blocks[0].classList.add("on");
-  ScrollTrigger.create({ trigger: wrap, start: "top top", end: "bottom bottom", onUpdate: s => { prog = s.progress; place(); go(Math.min(N - 1, Math.floor(prog * N))); } });
+  ScrollTrigger.create({ trigger: wrap, start: "top top", end: "bottom bottom", onUpdate: s => { prog = loc.at(s.progress) / N; place(); go(Math.min(N - 1, Math.floor(prog * N))); } });
   new ResizeObserver(measure).observe(tray);
   new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; acts[cur].load(); acts[Math.min(cur + 1, N - 1)].load(); blocks.forEach((b, i) => { b.style.backgroundImage = `url(/assets/posters/${m()}trio-${acts[i].dataset.trio}.webp)`; }); }, { rootMargin: "120% 0px" }).observe(wrap);
   new IntersectionObserver(es => { live = es[es.length - 1].isIntersecting; live ? acts[cur].play() : acts[cur].stop(); }).observe(stage);
@@ -169,7 +172,7 @@ if (motion){
 const reelGrid = $("#filme .films");
 if (motion && reelGrid){
   const NAME = { "eclipsa-film": "Eclipsa Snagov", kinetolin: "Kinetolin", "bks-cine": "BKS", "siri-im-back": "Siri, I’m Back" };
-  const list = reelGrid.dataset.films.split(",").map(byId).filter(Boolean), N = list.length, label = v => NAME[v.slug] || (typeof v.title === "object" ? v.title.ro : v.title);
+  const list = reelGrid.dataset.films.split(",").map(byId).filter(Boolean), N = list.length, loc = share(N, .5, 1.35), label = v => NAME[v.slug] || (typeof v.title === "object" ? v.title.ro : v.title);
   const wrap = document.createElement("div"); wrap.className = "cine"; wrap.style.setProperty("--n", N);
   wrap.innerHTML = `<div class="cine-stage"><div class="cine-frame"><div class="cine-view"></div><div class="cine-caps"></div><nav class="cine-bar" aria-label="${EN ? "Films" : "Filme"}"></nav></div></div>`;
   reelGrid.after(wrap);
@@ -180,7 +183,7 @@ if (motion && reelGrid){
     cap.innerHTML = `<h3><span></span></h3><div class="row"><button class="btn" type="button">${EN ? "Watch the film" : "Vezi filmul"}</button><span class="len">${Math.floor(v.d / 60)}:${String(v.d % 60).padStart(2, "0")}</span></div>`;
     $("h3 span", cap).textContent = label(v); const go = $(".btn", cap); go.setAttribute("aria-label", `${go.textContent} ${label(v)}`); go.onclick = () => M.openVideo(v);
     b.innerHTML = `<span></span><i></i>`; $("span", b).textContent = label(v);
-    b.onclick = () => scrollTo({ top: scrollY + wrap.getBoundingClientRect().top + (wrap.offsetHeight - innerHeight) * (i + .5) / N, behavior: "instant" });
+    b.onclick = () => scrollTo({ top: scrollY + wrap.getBoundingClientRect().top + (wrap.offsetHeight - innerHeight) * loc.mid(i), behavior: "instant" });
     view.append(pic); $(".cine-caps", wrap).append(cap); bar.append(b);
     const f = { pic, cap, b, fill: $("i", b), vid: null };
     f.dress = () => { $("img", pic).src = `/assets/posters/${m()}film-${v.slug}.webp`; if (f.vid){ f.vid.remove(); f.vid = null; } }; f.dress();
@@ -219,7 +222,7 @@ if (motion && reelGrid){
     say(-1); gsap.to(lid, { k: 1, duration: .34 * (1 - lid.k) + .02, ease: "power2.in", overwrite: true, onUpdate: draw, onComplete: () => { cut(want); gsap.fromTo(films[want].pic, { scale: 1.09 }, { scale: 1, duration: 1.1, ease: "expo.out", overwrite: true }); say(want); openLid(); } }); }
   const prep = () => { if (prep.on) return; prep.on = 1; const s = document.createElement("script"); s.src = "/assets/sticla.js?v=2"; s.onload = () => (window.requestIdleCallback || setTimeout)(async () => { gl = await M.sticla(glass); }); document.head.append(s); };
   films.forEach((f, i) => { f.pic.style.visibility = i ? "hidden" : "visible"; gsap.set(f.cap, { autoAlpha: i ? 0 : 1 }); }); films[0].b.classList.add("on");
-  ScrollTrigger.create({ trigger: wrap, start: "top top", end: "bottom bottom", onUpdate: s => { const p = s.progress * N; films.forEach((f, i) => { f.fill.style.transform = `scaleX(${clamp(p - i).toFixed(4)})`; }); go(Math.min(N - 1, Math.floor(p))); } });
+  ScrollTrigger.create({ trigger: wrap, start: "top top", end: "bottom bottom", onUpdate: s => { const p = loc.at(s.progress); films.forEach((f, i) => { f.fill.style.transform = `scaleX(${clamp(p - i).toFixed(4)})`; }); go(Math.min(N - 1, Math.floor(p))); } });
   const side = () => innerWidth < innerHeight ? 7 : 15;
   gsap.fromTo(frame, { clipPath: () => `inset(0% ${side()}% 0% ${side()}% round 32px)` }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none", scrollTrigger: { trigger: wrap, start: "top 88%", end: "top top", scrub: true, invalidateOnRefresh: true } });
   M.upright.addEventListener("change", () => { if (pass) endPass(true); films.forEach(f => f.dress()); if (live) films[shown].play(); });

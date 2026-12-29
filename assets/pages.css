@@ -20,7 +20,7 @@
 .lead .row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 40px}
 .lead .row p{font-size:clamp(17px,1.5vw,22px);line-height:1.4;letter-spacing:-.01em;color:#ececf0;max-width:44ch;text-wrap:pretty}
 .page .actions{display:flex;flex-wrap:wrap;gap:10px}
-@media(orientation:landscape) and (max-height:520px){.lead{min-height:300px}.lead .cap{bottom:20px}.lead h1,.lead.service h1{font-size:clamp(38px,6.4vw,64px)}.lead .row{flex-wrap:nowrap;gap:14px 28px}.lead .row p{font-size:16px}}
+@media(orientation:landscape) and (max-height:520px){.lead{min-height:300px}.lead .cap{bottom:20px}.lead h1,.lead.service h1{font-size:clamp(38px,6.4vw,64px)}.lead .row{flex-wrap:nowrap;gap:14px 28px}.lead .row p{font-size:16px;min-width:0}.lead .row>:not(p){flex:none;flex-wrap:nowrap}}
 .lead .btn:not(.primary){background:rgba(60,60,64,.62);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .lead .btn:not(.primary):hover{background:rgba(96,96,100,.7)}
 .lead .pic i{display:none}
