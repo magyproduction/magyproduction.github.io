@@ -7,7 +7,7 @@ const CAT = EN ? { clinici: "Clinics", branduri: "Brands", horeca: "Hospitality"
                : { clinici: "Clinici", branduri: "Branduri", horeca: "HoReCa", auto: "Automotive", evenimente: "Evenimente", cinematic: "Cinematic", personal: "Personal" };
 const TX = EN ? { all: "All", want: "I want a video like this →", on: "Sound on", off: "Sound off", close: "Close", sound: "Sound", play: "▶ Play" }
               : { all: "Toate", want: "Vreau un video ca ăsta →", on: "Sunet pornit", off: "Sunet oprit", close: "Închide", sound: "Sunet", play: "▶ Play" };
-const refLink = slug => EN ? `/en/?ref=${encodeURIComponent(slug)}#contact` : `/contact/#ref=${encodeURIComponent(slug)}`;
+const refLink = slug => `${EN ? "/en" : ""}/contact/#ref=${encodeURIComponent(slug)}`;
 const byId = id => V.find(v => v.slug === id);
 const title = v => typeof v.title === "object" ? (EN ? v.title.en : v.title.ro) : v.title;
 const tcode = (s, fps = 30) => { const f = Math.floor(s * fps); const ff = f % fps, ss = Math.floor(f / fps);

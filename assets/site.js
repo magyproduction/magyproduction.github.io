@@ -151,8 +151,9 @@ function initNav(){
   addEventListener("keydown", e => { if (e.key === "Escape") toggle(false); });
 }
 const NICHES_RO = [["/video-clinici/", "Video clinici"], ["/video-auto/", "Video auto"], ["/video-restaurante/", "Video restaurante"], ["/video-evenimente/", "Video evenimente"],
-                   ["/reels-branduri/", "Reels branduri"], ["/film-prezentare/", "Film de prezentare"], ["/editare-video/", "Editare video"]];
-const NICHES_EN = [["/personal/", "Personal site"]];
+                   ["/reels-branduri/", "Reels branduri"], ["/film-prezentare/", "Film de prezentare"], ["/editare-video/", "Editare video"], ["/animatie-3d/", "Animație 3D"]];
+const NICHES_EN = [["/en/clinic-video/", "Clinic video"], ["/en/automotive-video/", "Automotive video"], ["/en/restaurant-video/", "Restaurant video"], ["/en/event-video/", "Event video"],
+                   ["/en/social-media-reels/", "Reels for brands"], ["/en/brand-film/", "Brand film"], ["/en/video-editing/", "Video editing"], ["/en/3d-animation/", "3D animation"]];
 
 /* ---------- LIGHTBOX ---------- */
 let lb;
@@ -179,8 +180,8 @@ function openVideo(v){
   vid.controls = true; vid.autoplay = true; vid.playsInline = true;
   L.player.appendChild(vid);
   L.title.textContent = tr(v.title);
-  const ref = v.slug ? "?ref=" + encodeURIComponent(v.slug) : "";
-  L.cta.href = LANG === "en" ? "/en/" + ref + "#contact" : "/contact/" + ref;
+  const ref = v.slug ? "#ref=" + encodeURIComponent(v.slug) : "";
+  L.cta.href = ROOT + "contact/" + ref;
   L.cta.parentElement.style.display = v.noCta ? "none" : "";
   L.el.setAttribute("aria-label", tr(v.title)); L.from = document.activeElement;
   L.el.classList.add("open"); L.el.querySelector(".close").focus({ preventScroll: true });

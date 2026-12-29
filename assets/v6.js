@@ -233,7 +233,7 @@ if (motion && reelGrid){
 }
 
 /* serviciile: clipul serviciului curge în spate și se deschide din rândul lui; rândurile se schimbă singure cât sunt pe ecran, iar mouse-ul preia comanda.
-   Click-ul deschide pagina serviciului, care începe cu același clip (pe /en/ duce la formular și alege tipul) */
+   Click-ul deschide pagina serviciului, care începe cu același clip */
 {
   const sec = $("#servicii"), rows = $$(".offer a"), bg = document.createElement("div"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches, HOLD = 5200;
   bg.className = "offer-bg"; bg.setAttribute("aria-hidden", "true"); sec.prepend(bg);

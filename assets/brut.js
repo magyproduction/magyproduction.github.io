@@ -18,10 +18,11 @@ const ales = new Map(PL.map((c, i) => [c[0], i])), start = []; PL.reduce((s, c) 
 const rest = [...Array(FILMARI).keys()].filter(i => !ales.has(i)), soarta = i => (Math.sin(i * 91.7) * 43758.5453 % 1 + 1) % 1;        // același „întâmplător” la fiecare desenare
 
 /* ---------- pagina ---------- */
+const EN = document.documentElement.lang === "en";
 const stage = box.querySelector(".brut-stage"), txt = box.querySelector(".brut-txt"), h2 = box.querySelector("h2"), pasi = [...box.querySelectorAll(".brut-pasi li")], ol = box.querySelector(".brut-pasi");
 const canvas = document.createElement("canvas"), ctx = canvas.getContext("2d"), bar = document.createElement("nav"), timp = document.createElement("span"), play = document.createElement("button");
-canvas.setAttribute("aria-hidden", "true"); bar.className = "brut-bar"; bar.setAttribute("aria-label", "Pașii"); timp.className = "brut-timp"; timp.setAttribute("aria-hidden", "true");
-play.type = "button"; play.className = "brut-play"; play.setAttribute("aria-label", "Vezi clipul Autoklass S 580");
+canvas.setAttribute("aria-hidden", "true"); bar.className = "brut-bar"; bar.setAttribute("aria-label", EN ? "Steps" : "Pașii"); timp.className = "brut-timp"; timp.setAttribute("aria-hidden", "true");
+play.type = "button"; play.className = "brut-play"; play.setAttribute("aria-label", EN ? "Watch the Autoklass S 580 clip" : "Vezi clipul Autoklass S 580");
 stage.prepend(canvas); stage.append(timp, play); ol.before(bar); box.classList.add("viu");
 play.onclick = () => box.querySelector("[data-feed]").click();
 
