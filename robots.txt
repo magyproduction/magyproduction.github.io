@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Gemini poate cita site-ul
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://magyproduction.ro/sitemap.xml
