@@ -42,7 +42,7 @@ addEventListener("pageswap", e => { const v = e.viewTransition; if (v) [v.ready,
 addEventListener("pageshow", e => { if (e.persisted && next && lead){ lead.style.viewTransitionName = ""; $(".pic", next).style.viewTransitionName = ""; } });
 
 /* contact: dacă omul vine de la un clip, îl vede lângă formular */
-const form = $("form.brief"), ref = new URLSearchParams(location.search).get("ref"), clip = ref && byId(ref);
+const form = $("form.brief"), ref = new URLSearchParams(location.search.slice(1) + "&" + location.hash.slice(1)).get("ref"), clip = ref && byId(ref);
 if (form && clip){
   const d = document.createElement("div"); d.className = "refclip" + (clip.wide ? " wide" : "");
   d.innerHTML = `<img alt="" src="/assets/posters/${clip.slug}.webp"><div><span>Vrei ceva asemănător cu</span><b></b></div>`;

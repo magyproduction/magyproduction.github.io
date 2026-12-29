@@ -421,7 +421,7 @@ document.addEventListener("click", e => {
 function initBrief(){
   const form = document.querySelector("form.brief");
   if (!form) return;
-  const q = new URLSearchParams(location.search);
+  const q = new URLSearchParams(location.search.slice(1) + "&" + location.hash.slice(1));   // după #, ca Google să nu vadă câte o adresă de fiecare link
   const ref = q.get("ref"), tip = q.get("tip");
   if (tip && form.tip){ [...form.tip.options].forEach(o => { if (o.value === tip) form.tip.value = tip; }); }
   if (ref && byId(ref) && form.ref){ form.ref.value = tr(byId(ref).title); form.ref.closest("label").hidden = false; }
