@@ -111,7 +111,9 @@ const T = {
 const ROOT = LANG === "en" ? "/en/" : "/";
 const tr = v => typeof v === "object" ? (v[LANG] || v.ro) : v;
 const catName = k => (CATS[k] || { ro: k, en: k })[LANG];
-const byId = id => VIDEOS.find(v => v.slug === id);
+/* reelul anului: nu e în portofoliu, se deschide din „Vezi showreelul” pe telefon și din /personal/. mut = fără sunet (melodia e comercială) */
+const REEL = { slug: "reel-2026", title: "Reel 2026", cats: [], d: 28, mut: true };
+const byId = id => [REEL, ...VIDEOS].find(v => v.slug === id);
 const fmtDur = s => Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0");
 const canHover = matchMedia("(hover:hover) and (pointer:fine)").matches;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -258,14 +260,12 @@ function initPortfolio(grid, opts = {}){
   renderFilters(); renderGrid();
 }
 
-/* ---------- butoane data-play="slug" (studii de caz, showreel) ---------- */
+/* ---------- butoane data-play="slug" (studii de caz); showreelul de pe prima pagină îl deschide v6.js ---------- */
 function initPlayButtons(){
-  document.querySelectorAll("[data-play]").forEach(el => {
+  document.querySelectorAll('[data-play]:not([data-play="showreel"])').forEach(el => {
     el.addEventListener("click", e => {
       e.preventDefault();
-      const k = el.dataset.play;
-      if (k === "showreel") openVideo({ slug: "", file: CONFIG.showreel, poster: "/assets/posters/showreel.webp", title: "Showreel", wide: true, noCta: false });
-      else { const v = byId(k); if (v) openVideo(v); }
+      const v = byId(el.dataset.play); if (v) openVideo(v);
     });
   });
   document.querySelectorAll("[data-showreel]").forEach(el => { el.hidden = !CONFIG.showreel; });
@@ -487,5 +487,5 @@ document.querySelectorAll("[data-portfolio]").forEach(g => {
                      limit: g.dataset.limit ? +g.dataset.limit : 0 });
 });
 
-window.Magy = { openVideo, VIDEOS, CONFIG, launch: url => { location.href = url; } };
+window.Magy = { openVideo, VIDEOS, REEL, CONFIG, launch: url => { location.href = url; } };
 })();

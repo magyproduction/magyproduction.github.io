@@ -8,7 +8,8 @@ const motion = html.classList.contains("motion") && window.gsap && window.Scroll
 if (!motion) html.classList.remove("motion");
 else { gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileResize: true }); }
 
-$$("[data-open]").forEach(b => { b.onclick = () => { const v = byId(b.dataset.open); v.wide ? M.openVideo(v) : M.openFeed([v], 0); }; });
+const sir = ($("[data-phones]").dataset.phones || "").split(",").map(byId).filter(Boolean);
+$$("[data-open]").forEach(b => { b.onclick = () => { const id = b.dataset.open, v = byId(id); id === M.REEL.slug ? M.openFeed([M.REEL, ...sir], 0) : v.wide ? M.openVideo(v) : M.openFeed([v], 0); }; });
 $$("video[data-auto]").forEach(v => { v.addEventListener("playing", () => v.classList.add("on"));
   if (motion) new IntersectionObserver(es => { const e = es[es.length - 1]; if (e.isIntersecting && !v.src) v.src = M.upright.matches ? v.dataset.m : v.dataset.auto; e.intersectionRatio > .5 ? v.play().catch(() => {}) : v.pause(); }, { threshold: [0, .5] }).observe(v); });
 
@@ -18,7 +19,7 @@ if (!motion) return;                       // fără mișcare: coperta filmului 
 /* „Vezi filmul” duce la momentul în care filmul umple ecranul */
 $$('a[href="#film"]').forEach(a => a.addEventListener("click", e => { e.preventDefault(); scrollTo({ top: wrap.offsetTop + (wrap.offsetHeight - innerHeight) * .97, behavior: "smooth" }); }));
 
-const zone = { film: false, bts: false, final: false }, immerse = (k, v) => { zone[k] = v; html.classList.toggle("immersed", zone.film || zone.bts || zone.final); };
+const zone = {}, immerse = (k, v) => { zone[k] = v; html.classList.toggle("immersed", Object.values(zone).some(Boolean)); };
 const intro = $(".intro"), end = $(".reel-end"), drum = $(".words div"), canvas = $(".rig"), finTxt = [...$(".final-txt").children];
 /* textele se schimbă ca tăieturile dintr-un montaj: când scroll-ul trece de prag, nu odată cu el */
 let beat = 0;
@@ -62,8 +63,9 @@ s.onload = async () => {
   new IntersectionObserver(es => { const vis = es[es.length - 1].isIntersecting; immerse("film", vis && beat > 3); if (vis){ mount("film"); if (beat > 0) reel.play().catch(() => {}); } else { reel.pause(); if (at === "film") api.stop(); } }).observe(wrap);
   new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting) mount("final"); else if (at === "final") api.stop(); }, { rootMargin: "12% 0px" }).observe(final);
   ScrollTrigger.create({ trigger: final, start: "top 40%", end: "bottom 60%", onToggle: s => immerse("final", s.isActive) });
+  ScrollTrigger.create({ trigger: "#an", start: "top 40%", end: "bottom 60%", onToggle: s => immerse("an", s.isActive) });
   ScrollTrigger.create({ trigger: "#culise", start: "top 40%", end: "bottom 60%", onToggle: s => immerse("bts", s.isActive) });
-  ScrollTrigger.create({ trigger: "#culise", start: "top 50%", onToggle: s => s.isActive ? reel.pause() : at === "film" && reel.play().catch(() => {}) });
+  ScrollTrigger.create({ trigger: "#an", start: "top 50%", end: "max", onToggle: s => s.isActive ? reel.pause() : at === "film" && reel.play().catch(() => {}) });
   const far = scrollY > innerHeight * .4;
   gsap.to(open, { light: 1, duration: far ? .4 : 1.5, ease: "power2.inOut", onUpdate: apply }); gsap.to(open, { ry: 0, dist: 0, duration: far ? .4 : 2.2, ease: "expo.out", onUpdate: apply });
   if (matchMedia("(hover:hover) and (pointer:fine)").matches) addEventListener("pointermove", e => api.pointer(e.clientX / innerWidth * 2 - 1, e.clientY / innerHeight * 2 - 1), { passive: true });

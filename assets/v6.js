@@ -14,7 +14,7 @@ else { gsap.registerPlugin(ScrollTrigger); ScrollTrigger.config({ ignoreMobileRe
 /* ---------- 1. RIG-UL ---------- */
 const film = $(".rigwrap"), reel = $(".reel"), zone = { film: false, acts: false, final: false };
 const immerse = (k, v) => { zone[k] = v; html.classList.toggle("immersed", Object.values(zone).some(Boolean)); };
-$("[data-play]").onclick = () => M.openVideo({ slug: "showreel", title: "Showreel 2026", cats: [], wide: true });
+$("[data-play]").onclick = () => M.upright.matches ? M.openFeed([M.REEL, ...M.VIDEOS.filter(v => !v.wide)], 0) : M.openVideo({ slug: "showreel", title: "Showreel 2026", cats: [], wide: true });       // pe telefon: reelul anului, pe tot ecranul, apoi restul clipurilor
 const roll = () => reel.play().catch(() => {});       // showreelul se încarcă de la primul scroll, nu odată cu pagina
 if (!motion && !matchMedia("(prefers-reduced-motion: reduce)").matches) new IntersectionObserver(es => { es[es.length - 1].intersectionRatio > .1 ? roll() : reel.pause(); }, { threshold: [0, .12] }).observe(reel);
 

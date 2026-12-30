@@ -58,10 +58,10 @@ function openFeed(list, start){
       <div class="tap"></div><div class="muted-hint mono"></div>
       <div class="ov"><b></b><span class="mono"></span><a class="btn" href="${refLink(v.slug)}">${TX.want}</a></div></div>`;
     it.querySelector("b").textContent = title(v);
-    it.querySelector(".ov .mono").textContent = v.cats.map(c => CAT[c]).join(" · ") + " · " + dur(v.d);
+    it.querySelector(".ov .mono").textContent = [...v.cats.map(c => CAT[c]), dur(v.d)].join(" · ");
     const vid = it.querySelector("video"); vid.dataset.src = `/videos/${v.slug}.mp4`; vid.muted = !soundOn;
     vid.addEventListener("timeupdate", () => { if (vid.duration) it.querySelector(".progress i").style.width = (vid.currentTime / vid.duration * 100) + "%"; });
-    it.querySelector(".tap").onclick = () => toggleSound();
+    it.querySelector(".tap").onclick = () => !v.mut ? toggleSound() : vid.paused ? vid.play().catch(() => {}) : vid.pause();                                             // clipul fără sunet: atingerea îl oprește și îl pornește
     feedList.appendChild(it);
   });
   const load = el => { const v = el && el.querySelector("video"); if (v && !v.src) { v.src = v.dataset.src; v.preload = "auto"; } };
@@ -70,7 +70,7 @@ function openFeed(list, start){
     if (e.isIntersecting && e.intersectionRatio > .6){
       load(e.target); load(e.target.nextElementSibling);
       current = vid; vid.muted = !soundOn; vid.play().catch(() => {});
-      feed.querySelector(".cnt").textContent = (+e.target.dataset.i + 1) + " / " + list.length;
+      feed.querySelector(".cnt").textContent = (+e.target.dataset.i + 1) + " / " + list.length; feed.querySelector(".snd").hidden = !!list[e.target.dataset.i].mut;
     } else { vid.pause(); }
   }), { root: feedList, threshold: [0, .6, 1] });
   feedList.querySelectorAll(".item").forEach(el => feedObs.observe(el));
