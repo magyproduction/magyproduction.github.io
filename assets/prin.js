@@ -4,14 +4,14 @@
 (() => {
 const M = window.Magy, box = document.querySelector("[data-prin]"); if (!M || !box) return;
 if (matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData) || !M.gpu()) return;
-const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), root = document.documentElement, LAST = .975;
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), root = document.documentElement, LAST = .975, adr = M.adr;
 const stage = box.querySelector(".prin-stage"), poza = stage.querySelector("picture"), glass = document.createElement("canvas"), txt = stage.querySelector(".prin-txt"), gata = txt.querySelector("span"), fin = document.createElement("div"), m = () => M.upright.matches ? "m/" : "";
 let gl = null, at = 0, before = 0, raf = 0, live = false, pornit = false, scris = "", vorba = "", greu = 0;
 
 const films = box.dataset.prin.split(",").map(slug => {
   const pic = document.createElement("div"), img = new Image(), f = { pic, img, vid: null, merge: false }; pic.className = "prin-film"; img.alt = ""; pic.append(img);
-  f.dress = () => { img.src = `/assets/posters/${m()}film-${slug}.webp`; if (f.vid){ f.vid.remove(); f.vid = null; } f.merge = false; };
-  f.load = () => { if (f.vid) return; const v = f.vid = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.preload = "auto"; v.src = `/videos/${m()}film-${slug}.mp4`; v.addEventListener("playing", () => v.classList.add("on")); pic.append(v); };
+  f.dress = () => { img.src = adr(`/assets/posters/${m()}film-${slug}.webp`); if (f.vid){ f.vid.remove(); f.vid = null; } f.merge = false; };
+  f.load = () => { if (f.vid) return; const v = f.vid = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.preload = "auto"; v.src = adr(`/videos/${m()}film-${slug}.mp4`); v.addEventListener("playing", () => v.classList.add("on")); pic.append(v); };
   f.run = on => { if (on === f.merge) return; f.merge = on; if (on){ f.load(); f.vid.play().catch(() => {}); } else if (f.vid) f.vid.pause(); };
   f.sursa = () => f.vid && f.vid.classList.contains("on") && f.vid.readyState > 1 ? f.vid : img.complete && img.naturalWidth ? img : null;            // coperta e chiar primul cadru al filmului
   return f;

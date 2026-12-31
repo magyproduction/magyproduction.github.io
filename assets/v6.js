@@ -3,7 +3,7 @@
 const M = window.Magy; if (!M) return;
 const html = document.documentElement;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const byId = id => M.VIDEOS.find(v => v.slug === id);
+const byId = id => M.VIDEOS.find(v => v.slug === id), adr = M.adr;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const EN = (html.lang || "ro").startsWith("en");
 const canHover = matchMedia("(hover:hover) and (pointer:fine)").matches;
@@ -103,7 +103,7 @@ if (motion){
   s.onload = async () => {
     const small = Math.min(screen.width, screen.height) < 700;
     const frames = ["flanco-detectivi", "autoklass-g63", "cueno-colectia", "vitium-asmr", "la-bradeanu-dinamo", "bcs-vopsitorie", "arbanit-meniu", "eclipsa-cocktail", "mooft"];
-    api = MagyCam.init({ canvas, video: reel, lite: small, frames: frames.map(f => ({ src: `/assets/posters/${f}.webp`, a: 9 / 16 })) });
+    api = MagyCam.init({ canvas, video: reel, lite: small, frames: frames.map(f => ({ src: adr(`/assets/posters/${f}.webp`), a: 9 / 16 })) });
     await api.ready; M.cam = api; html.classList.add("live"); apply();
     new IntersectionObserver(es => { const vis = es[es.length - 1].isIntersecting; immerse("film", vis && beat > 0);
       if (vis) mount("film"); else { reel.pause(); if (at === "film") api.stop(); } }).observe(film);
@@ -127,11 +127,11 @@ acts.forEach((a, i) => {
   const clips = a.dataset.clips.split(",").map(byId).filter(Boolean);
   h.innerHTML = `<span>${h.textContent}</span>`; pic.className = "pic"; cap.className = "cap"; row.className = "row";
   pic.innerHTML = `<img alt="" loading="lazy">`;
-  a.dress = () => { $("img", pic).src = `/assets/posters/${m()}trio-${a.dataset.trio}.webp`; if (a.vid){ a.vid.remove(); a.vid = null; } }; a.dress();
+  a.dress = () => { $("img", pic).src = adr(`/assets/posters/${m()}trio-${a.dataset.trio}.webp`); if (a.vid){ a.vid.remove(); a.vid = null; } }; a.dress();
   b.className = "btn"; b.type = "button"; b.textContent = EN ? (clips.length > 1 ? "Watch the clips" : "Watch the clip") : clips.length > 1 ? "Vezi clipurile" : "Vezi clipul"; b.setAttribute("aria-label", `${b.textContent} ${h.textContent}`);
   b.onclick = () => M.openFeed(clips, 0);
   row.append(p, b); cap.append(h, row); a.append(pic, cap);
-  a.load = () => { if (a.vid) return; const v = a.vid = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.preload = "auto"; v.src = `/videos/${m()}trio-${a.dataset.trio}.mp4`;
+  a.load = () => { if (a.vid) return; const v = a.vid = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.preload = "auto"; v.src = adr(`/videos/${m()}trio-${a.dataset.trio}.mp4`);
     v.addEventListener("playing", () => v.classList.add("on")); pic.append(v); };
   a.play = () => { a.load(); a.vid.play().catch(() => {}); };
   a.stop = () => { if (a.vid) a.vid.pause(); };
@@ -179,7 +179,7 @@ if (motion){
   blocks[0].classList.add("on");
   ScrollTrigger.create({ trigger: wrap, start: "top top", end: "bottom bottom", onUpdate: s => { prog = loc.at(s.progress) / N; place(); go(Math.min(N - 1, Math.floor(prog * N))); } });
   new ResizeObserver(measure).observe(tray);
-  new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; acts[cur].load(); acts[Math.min(cur + 1, N - 1)].load(); blocks.forEach((b, i) => { b.style.backgroundImage = `url(/assets/posters/${m()}trio-${acts[i].dataset.trio}.webp)`; }); }, { rootMargin: "120% 0px" }).observe(wrap);
+  new IntersectionObserver(es => { if (!es.some(e => e.isIntersecting)) return; acts[cur].load(); acts[Math.min(cur + 1, N - 1)].load(); blocks.forEach((b, i) => { b.style.backgroundImage = `url(${adr(`/assets/posters/${m()}trio-${acts[i].dataset.trio}.webp`)})`; }); }, { rootMargin: "120% 0px" }).observe(wrap);
   new IntersectionObserver(es => { live = peste(es); live ? acts[cur].play() : acts[cur].stop(); }, { threshold: .5 }).observe(stage);
   ScrollTrigger.create({ trigger: wrap, start: "top 40%", end: "bottom 60%", onToggle: s => immerse("acts", s.isActive) });
 }
@@ -202,8 +202,8 @@ if (motion && reelGrid){
     b.onclick = () => scrollTo({ top: scrollY + wrap.getBoundingClientRect().top + (wrap.offsetHeight - innerHeight) * loc.mid(i), behavior: "instant" });
     view.append(pic); $(".cine-caps", wrap).append(cap); bar.append(b);
     const f = { pic, cap, b, fill: $("i", b), vid: null };
-    f.dress = () => { $("img", pic).src = `/assets/posters/${m()}film-${v.slug}.webp`; if (f.vid){ f.vid.remove(); f.vid = null; } }; f.dress();
-    f.load = () => { if (f.vid) return; const x = f.vid = document.createElement("video"); x.muted = x.loop = x.playsInline = true; x.preload = "auto"; x.src = `/videos/${m()}film-${v.slug}.mp4`; x.addEventListener("playing", () => x.classList.add("on")); pic.append(x); };
+    f.dress = () => { $("img", pic).src = adr(`/assets/posters/${m()}film-${v.slug}.webp`); if (f.vid){ f.vid.remove(); f.vid = null; } }; f.dress();
+    f.load = () => { if (f.vid) return; const x = f.vid = document.createElement("video"); x.muted = x.loop = x.playsInline = true; x.preload = "auto"; x.src = adr(`/videos/${m()}film-${v.slug}.mp4`); x.addEventListener("playing", () => x.classList.add("on")); pic.append(x); };
     f.play = () => { f.load(); f.vid.play().catch(() => {}); }; f.stop = () => { if (f.vid) f.vid.pause(); };
     return f;
   });
@@ -257,8 +257,8 @@ let serviciiMerg = false, omul = () => {};      // douÄƒ clipuri pornite deodatÄ
   const S = rows.map(a => {
     const k = a.dataset.trio, pic = document.createElement("div"), fill = document.createElement("i"); pic.className = "pic" + (k === "film" ? " wide" : ""); pic.innerHTML = `<img alt="" loading="lazy">`; fill.className = "fill"; a.prepend(fill); bg.append(pic);
     const s = { a, pic, fill, vid: null, run: null };
-    s.dress = () => { $("img", pic).src = `/assets/posters/${m()}trio-${k}.webp`; if (s.vid){ s.vid.remove(); s.vid = null; } }; s.dress();
-    s.load = () => { if (s.vid || calm) return; const v = s.vid = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.preload = "auto"; v.src = `/videos/${m()}trio-${k}.mp4`; v.addEventListener("playing", () => v.classList.add("on")); pic.append(v); };
+    s.dress = () => { $("img", pic).src = adr(`/assets/posters/${m()}trio-${k}.webp`); if (s.vid){ s.vid.remove(); s.vid = null; } }; s.dress();
+    s.load = () => { if (s.vid || calm) return; const v = s.vid = document.createElement("video"); v.muted = v.loop = v.playsInline = true; v.preload = "auto"; v.src = adr(`/videos/${m()}trio-${k}.mp4`); v.addEventListener("playing", () => v.classList.add("on")); pic.append(v); };
     s.play = () => { s.load(); if (s.vid) s.vid.play().catch(() => {}); }; s.stop = () => { if (s.vid) s.vid.pause(); };
     s.hide = () => { s.stop(); pic.style.visibility = "hidden"; if (s.run){ s.run.onfinish = null; s.run.cancel(); s.run = null; } };
     return s;

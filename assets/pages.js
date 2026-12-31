@@ -3,7 +3,7 @@
 const M = window.Magy; if (!M) return;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, EN = document.documentElement.lang === "en";
-const byId = M.byId;
+const { byId, adr } = M;
 
 /* montajul din spate: poza stă pe loc până pornește clipul, iar clipul merge doar cât e pe ecran */
 if (!calm) $$(".pic[data-src]").forEach(pic => {
@@ -45,7 +45,7 @@ addEventListener("pageshow", e => { if (e.persisted && next && lead){ lead.style
 const form = $("form.brief"), ref = new URLSearchParams(location.search.slice(1) + "&" + location.hash.slice(1)).get("ref"), clip = ref && byId(ref);
 if (form && clip){
   const d = document.createElement("div"); d.className = "refclip" + (clip.wide ? " wide" : "");
-  d.innerHTML = `<img alt="" src="/assets/posters/${clip.slug}.webp"><div><span>${EN ? "You want something like" : "Vrei ceva asemănător cu"}</span><b></b></div>`;
+  d.innerHTML = `<img alt="" src="${adr(`/assets/posters/${clip.slug}.webp`)}"><div><span>${EN ? "You want something like" : "Vrei ceva asemănător cu"}</span><b></b></div>`;
   $("b", d).textContent = typeof clip.title === "object" ? clip.title[EN ? "en" : "ro"] : clip.title;
   form.prepend(d); form.ref.closest("label").classList.add("sr-only");
 }

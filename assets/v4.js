@@ -1,7 +1,7 @@
 /* Magy Production — prima pagină, reels, feed, pagini de client. Se încarcă după /assets/site.js (folosește window.Magy). */
 (() => {
 const M = window.Magy; if (!M) return;
-const V = M.VIDEOS;
+const V = M.VIDEOS, adr = M.adr;
 const EN = (document.documentElement.lang || "ro").startsWith("en");
 const CAT = EN ? { clinici: "Clinics", branduri: "Brands", horeca: "Hospitality", auto: "Automotive", evenimente: "Events", cinematic: "Cinematic", personal: "Personal" }
                : { clinici: "Clinici", branduri: "Branduri", horeca: "HoReCa", auto: "Automotive", evenimente: "Evenimente", cinematic: "Cinematic", personal: "Personal" };
@@ -54,12 +54,12 @@ function openFeed(list, start){
   feedList.innerHTML = ""; if (feedObs) feedObs.disconnect();
   list.forEach((v, i) => {
     const it = document.createElement("section"); it.className = "item"; it.dataset.i = i;
-    it.innerHTML = `<div class="stage9"><div class="progress"><i></i></div><video playsinline loop preload="none" poster="/assets/posters/${v.slug}.webp"></video>
+    it.innerHTML = `<div class="stage9"><div class="progress"><i></i></div><video playsinline loop preload="none" poster="${adr(`/assets/posters/${v.slug}.webp`)}"></video>
       <div class="tap"></div><div class="muted-hint mono"></div>
       <div class="ov"><b></b><span class="mono"></span><a class="btn" href="${refLink(v.slug)}">${TX.want}</a></div></div>`;
     it.querySelector("b").textContent = title(v);
     it.querySelector(".ov .mono").textContent = [...v.cats.map(c => CAT[c]), dur(v.d)].join(" · ");
-    const vid = it.querySelector("video"); vid.dataset.src = `/videos/${v.slug}.mp4`; vid.muted = !soundOn;
+    const vid = it.querySelector("video"); vid.dataset.src = adr(`/videos/${v.slug}.mp4`); vid.muted = !soundOn;
     vid.addEventListener("timeupdate", () => { if (vid.duration) it.querySelector(".progress i").style.width = (vid.currentTime / vid.duration * 100) + "%"; });
     it.querySelector(".tap").onclick = () => !v.mut ? toggleSound() : vid.paused ? vid.play().catch(() => {}) : vid.pause();                                             // clipul fără sunet: atingerea îl oprește și îl pornește
     feedList.appendChild(it);
@@ -87,12 +87,12 @@ function closeFeed(){
 /* ---------- șir de telefoane ---------- */
 function phoneCard(v, onOpen){
   const el = document.createElement("div"); el.className = "phone"; el.tabIndex = 0; el.setAttribute("role", "button"); el.setAttribute("aria-label", title(v));
-  el.innerHTML = `<div class="scr"><div class="notch"></div><img loading="lazy" alt="${title(v)}" src="/assets/posters/${v.slug}.webp"><div class="lab"><b></b><span class="mono"></span></div></div>
+  el.innerHTML = `<div class="scr"><div class="notch"></div><img loading="lazy" alt="${title(v)}" src="${adr(`/assets/posters/${v.slug}.webp`)}"><div class="lab"><b></b><span class="mono"></span></div></div>
     <div class="meta mono"><span><i>●</i> ${clipNo(v)}</span><span>${dur(v.d)}</span></div>`;
   el.querySelector("b").textContent = title(v);
   el.querySelector(".lab .mono").textContent = v.cats.map(c => CAT[c]).join(" · ");
   let vid = null;
-  el.play = () => { if (!vid){ vid = document.createElement("video"); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.src = `/videos/m/${v.slug}.mp4`;
+  el.play = () => { if (!vid){ vid = document.createElement("video"); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.src = adr(`/videos/m/${v.slug}.mp4`);
       vid.addEventListener("playing", () => el.classList.add("live")); el.querySelector(".scr").insertBefore(vid, el.querySelector(".lab")); }
     vid.play().catch(() => {}); };
   el.stop = () => { if (vid){ vid.pause(); el.classList.remove("live"); } };
@@ -145,12 +145,12 @@ document.querySelectorAll("[data-films]").forEach(box => {
   box.innerHTML = "";
   list.forEach(v => {
     const el = document.createElement("div"); el.className = "film"; el.tabIndex = 0; el.setAttribute("role", "button"); el.setAttribute("aria-label", title(v));
-    el.innerHTML = `<img loading="lazy" alt="${title(v)}" src="/assets/posters/${v.slug}.webp"><div class="top mono"><span>${clipNo(v)}</span><span>2.39:1 · ${dur(v.d)}</span></div>
+    el.innerHTML = `<img loading="lazy" alt="${title(v)}" src="${adr(`/assets/posters/${v.slug}.webp`)}"><div class="top mono"><span>${clipNo(v)}</span><span>2.39:1 · ${dur(v.d)}</span></div>
       <div class="lab"><b></b><span class="mono">${TX.play}</span></div>`;
     el.querySelector("b").textContent = title(v);
     let vid = null;
     if (canHover){
-      el.onmouseenter = () => { if (!vid){ vid = document.createElement("video"); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.src = `/videos/film-${v.slug}.mp4`;      // bucla scurtă; filmul întreg se încarcă abia la click
+      el.onmouseenter = () => { if (!vid){ vid = document.createElement("video"); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.src = adr(`/videos/film-${v.slug}.mp4`);      // bucla scurtă; filmul întreg se încarcă abia la click
         vid.addEventListener("playing", () => el.classList.add("live")); el.insertBefore(vid, el.children[1]); } vid.play().catch(() => {}); };
       el.onmouseleave = () => { if (vid){ vid.pause(); el.classList.remove("live"); } };
     }

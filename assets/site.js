@@ -25,6 +25,11 @@ const CATS = {
   personal:   { ro: "Personal",   en: "Personal" },
 };
 
+/* Clipuri și coperți înlocuite sub același nume. Cloudflare ține varianta veche zile întregi, așa că la fiecare înlocuire
+   crește numărul de aici și fișierul are altă adresă. pages.py pune același număr în pagini. */
+const NOI = { "posters/arbanit-fara-cuvinte": 2, "posters/cueno-lumini": 2, "posters/la-bradeanu-dinamo": 2, "posters/vizia": 2, "posters/trio-dr-smile": 2, "videos/trio-dr-smile": 2 };
+const adr = u => { const n = NOI[u.replace(/^\/(assets\/)?|\.\w+$/g, "")]; return n ? `${u}?v=${n}` : u; };
+
 /* ------------------------------------------------------------
    PORTOFOLIU — ordinea de aici e ordinea de pe site.
    slug = numele fișierului din /videos (fără .mp4); coperta e /assets/posters/<slug>.webp
@@ -179,7 +184,7 @@ function openVideo(v){
   L.player.className = "player" + (v.wide || v.horizontal ? "" : " vertical");
   L.player.innerHTML = "";
   const vid = document.createElement("video");
-  vid.src = v.file || `/videos/${v.slug}.mp4`; vid.poster = v.poster || `/assets/posters/${v.slug}.webp`;
+  vid.src = v.file || adr(`/videos/${v.slug}.mp4`); vid.poster = v.poster || adr(`/assets/posters/${v.slug}.webp`);
   vid.controls = true; vid.autoplay = true; vid.playsInline = true;
   L.player.appendChild(vid);
   L.title.textContent = tr(v.title);
@@ -198,7 +203,7 @@ function makeCard(v, i){
   card.className = "card" + (v.wide ? " wide" : "");
   card.style.transitionDelay = (i % 4) * 60 + "ms";
   card.tabIndex = 0; card.setAttribute("role", "button"); card.setAttribute("aria-label", tr(v.title));
-  card.innerHTML = `<img loading="lazy" decoding="async" alt="" src="/assets/posters/${v.slug}.webp">
+  card.innerHTML = `<img loading="lazy" decoding="async" alt="" src="${adr(`/assets/posters/${v.slug}.webp`)}">
     <div class="veil"></div><div class="dur">${fmtDur(v.d)}</div><div class="play">${PLAY_SVG}</div>
     <div class="info"><div class="title"></div><span class="cat"></span></div>`;
   card.querySelector(".title").textContent = tr(v.title);
@@ -208,7 +213,7 @@ function makeCard(v, i){
     card.onmouseenter = () => {
       if (!vid){
         vid = document.createElement("video");
-        vid.src = `/videos/${v.slug}.mp4`; vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = "auto";
+        vid.src = adr(`/videos/${v.slug}.mp4`); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = "auto";
         vid.addEventListener("playing", () => card.classList.add("playing"));
         card.insertBefore(vid, card.children[1]);
       }
@@ -493,5 +498,5 @@ document.querySelectorAll("[data-portfolio]").forEach(g => {
                      limit: g.dataset.limit ? +g.dataset.limit : 0 });
 });
 
-window.Magy = { openVideo, byId, VIDEOS, REEL, SHOW, CONFIG, launch: url => { location.href = url; } };
+window.Magy = { openVideo, byId, adr, VIDEOS, REEL, SHOW, CONFIG, launch: url => { location.href = url; } };
 })();
