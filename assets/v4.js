@@ -85,14 +85,14 @@ function closeFeed(){
 }
 
 /* ---------- șir de telefoane ---------- */
-function phoneCard(v, onOpen, big){
+function phoneCard(v, onOpen){
   const el = document.createElement("div"); el.className = "phone"; el.tabIndex = 0; el.setAttribute("role", "button"); el.setAttribute("aria-label", title(v));
   el.innerHTML = `<div class="scr"><div class="notch"></div><img loading="lazy" alt="${title(v)}" src="/assets/posters/${v.slug}.webp"><div class="lab"><b></b><span class="mono"></span></div></div>
     <div class="meta mono"><span><i>●</i> ${clipNo(v)}</span><span>${dur(v.d)}</span></div>`;
   el.querySelector("b").textContent = title(v);
   el.querySelector(".lab .mono").textContent = v.cats.map(c => CAT[c]).join(" · ");
   let vid = null;
-  el.play = () => { if (!vid){ vid = document.createElement("video"); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.src = `/videos/${big && canHover ? "" : "m/"}${v.slug}.mp4`;
+  el.play = () => { if (!vid){ vid = document.createElement("video"); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.src = `/videos/m/${v.slug}.mp4`;
       vid.addEventListener("playing", () => el.classList.add("live")); el.querySelector(".scr").insertBefore(vid, el.querySelector(".lab")); }
     vid.play().catch(() => {}); };
   el.stop = () => { if (vid){ vid.pause(); el.classList.remove("live"); } };
@@ -119,7 +119,7 @@ document.querySelectorAll("[data-phones]").forEach(strip => {
   function render(){
     const list = all.filter(v => active === "all" || v.cats.includes(active));
     strip.innerHTML = ""; if (touchObs) touchObs.disconnect();
-    list.forEach((v, i) => strip.appendChild(phoneCard(v, () => openFeed(list, i), strip.classList.contains("fit"))));
+    list.forEach((v, i) => strip.appendChild(phoneCard(v, () => openFeed(list, i))));
     if (!canHover && !lean){   // pe telefon pornește clipul din mijlocul șirului, doar cât șirul e pe ecran
       touchObs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.intersectionRatio > .7 ? e.target.play() : e.target.stop()),
         { threshold: [0, .7] });
@@ -150,7 +150,7 @@ document.querySelectorAll("[data-films]").forEach(box => {
     el.querySelector("b").textContent = title(v);
     let vid = null;
     if (canHover){
-      el.onmouseenter = () => { if (!vid){ vid = document.createElement("video"); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.src = `/videos/${v.slug}.mp4`;
+      el.onmouseenter = () => { if (!vid){ vid = document.createElement("video"); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.src = `/videos/film-${v.slug}.mp4`;      // bucla scurtă; filmul întreg se încarcă abia la click
         vid.addEventListener("playing", () => el.classList.add("live")); el.insertBefore(vid, el.children[1]); } vid.play().catch(() => {}); };
       el.onmouseleave = () => { if (vid){ vid.pause(); el.classList.remove("live"); } };
     }
@@ -159,25 +159,26 @@ document.querySelectorAll("[data-films]").forEach(box => {
   });
 });
 
-/* ---------- culoare: linia trece peste toate cadrele ---------- */
+/* ---------- culoare: linia trece peste toate cadrele. În stânga ei e imaginea din cameră, în dreapta cea colorată,
+   ca în titlu; v = cât din cadru e colorat ---------- */
 M.sweep = (sweep, start) => {
   const cells = [...sweep.querySelectorAll(".sw")], graded = cells.map(c => c.querySelector(".g")), line = sweep.querySelector(".sweepline");
   let rects = [], W = 1, p = .5;
   const measure = () => { W = sweep.clientWidth; rects = cells.map(c => [c.offsetLeft, c.offsetWidth]); };
   const set = v => {
-    p = Math.max(0, Math.min(1, v)); const x = p * W;
-    graded.forEach((g, i) => { const out = 100 - Math.max(0, Math.min(100, (x - rects[i][0]) / rects[i][1] * 100));
-      g.style.transform = `translateX(${-out}%)`; [...g.children].forEach(k => k.style.transform = `translateX(${out}%)`); });
+    p = Math.max(0, Math.min(1, v)); const x = (1 - p) * W;
+    graded.forEach((g, i) => { const out = Math.max(0, Math.min(100, (x - rects[i][0]) / rects[i][1] * 100));
+      g.style.transform = `translateX(${out}%)`; [...g.children].forEach(k => k.style.transform = `translateX(${-out}%)`); });
     line.style.transform = `translateX(${x}px)`; line.setAttribute("aria-valuenow", Math.round(p * 100));
   };
   measure(); set(start);
   new ResizeObserver(() => { measure(); set(p); }).observe(sweep);
   let drag = false;
-  const at = e => set((e.clientX - sweep.getBoundingClientRect().left) / W);
+  const at = e => set(1 - (e.clientX - sweep.getBoundingClientRect().left) / W);
   sweep.addEventListener("pointerdown", e => { drag = true; sweep.setPointerCapture(e.pointerId); at(e); });
   sweep.addEventListener("pointermove", e => { if (drag) at(e); });
   ["pointerup", "pointercancel"].forEach(ev => sweep.addEventListener(ev, () => drag = false));
-  line.addEventListener("keydown", e => { const d = { ArrowLeft: -.05, ArrowRight: .05 }[e.key]; if (d){ e.preventDefault(); set(p + d); } });
+  line.addEventListener("keydown", e => { const d = { ArrowLeft: .05, ArrowUp: .05, ArrowRight: -.05, ArrowDown: -.05 }[e.key]; if (d){ e.preventDefault(); set(p + d); } });
   /* raw și graded sunt jumătățile aceluiași fișier: mereu sincron. Cu două clipuri de 30 fps pornite deodată,
      Chrome coboară toată pagina la 30 fps. */
   const api = { set, busy: () => drag }, big = sweep.querySelector("[data-pair]"); if (!big) return api;
@@ -196,12 +197,11 @@ M.sweep = (sweep, start) => {
     }
     requestAnimationFrame(draw);
   };
-  new IntersectionObserver(es => {
-    const vis = es[es.length - 1].isIntersecting;
-    if (vis && !v && lean) return;      // mișcare redusă sau economie de date: rămân pozele
-    if (vis && !v){ v = document.createElement("video"); v.className = "pairvid"; v.muted = v.loop = v.playsInline = true; v.src = big.dataset.pair; big.prepend(v); }
-    if (vis && !on){ on = true; v.play().catch(() => {}); requestAnimationFrame(draw); }
-    else if (!vis && on){ on = false; v.pause(); }
+  if (lean) return api;      // mișcare redusă sau economie de date: rămân pozele
+  new IntersectionObserver((es, io) => { if (!es.some(e => e.isIntersecting)) return; io.disconnect();
+    v = document.createElement("video"); v.className = "pairvid"; v.muted = v.loop = v.playsInline = true; v.preload = "auto"; v.src = big.dataset.pair; big.prepend(v);
+    new IntersectionObserver(es => { const vis = es[es.length - 1].intersectionRatio >= .5;      // se încarcă din timp, dar merge doar cât se vede cel puțin jumătate
+      if (vis && !on){ on = true; v.play().catch(() => {}); requestAnimationFrame(draw); } else if (!vis && on){ on = false; v.pause(); } }, { threshold: .5 }).observe(sweep);
   }, { rootMargin: "200px" }).observe(sweep);
   return api;
 };

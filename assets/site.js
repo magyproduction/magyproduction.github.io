@@ -113,7 +113,8 @@ const tr = v => typeof v === "object" ? (v[LANG] || v.ro) : v;
 const catName = k => (CATS[k] || { ro: k, en: k })[LANG];
 /* reelul anului: nu e în portofoliu, se deschide din „Vezi showreelul” pe telefon și din /personal/. mut = fără sunet (melodia e comercială) */
 const REEL = { slug: "reel-2026", title: "Reel 2026", cats: [], d: 28, mut: true };
-const byId = id => [REEL, ...VIDEOS].find(v => v.slug === id);
+const SHOW = { slug: "showreel", title: "Showreel 2026", cats: [], wide: true, tip: 0 };       // tip: 0 = formularul lasă omul să aleagă tipul proiectului
+const byId = id => [REEL, SHOW, ...VIDEOS].find(v => v.slug === id);
 const fmtDur = s => Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0");
 const canHover = matchMedia("(hover:hover) and (pointer:fine)").matches;
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -294,6 +295,8 @@ function hideWa(a){
   const why = new Set(), put = (k, on) => { on ? why.add(k) : why.delete(k); a.classList.toggle("off", why.size > 0); };
   const io = new IntersectionObserver(es => es.forEach(e => put(e.target, e.isIntersecting)), { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll("#contact, .ask6, footer.site").forEach(el => io.observe(el));
+  const jos = new IntersectionObserver(es => es.forEach(e => put(e.target, e.isIntersecting)), { rootMargin: "-86% 0px 0px 0px" });      // săgețile șirului: butonul se dă la o parte doar cât trec pe sub el
+  document.querySelectorAll(".phones-nav").forEach(el => jos.observe(el));
   const narrow = matchMedia("(max-width:820px)"); let y = scrollY;
   addEventListener("scroll", () => { const d = scrollY - y; if (Math.abs(d) < 10) return; y = scrollY; put("down", narrow.matches && d > 0 && y > innerHeight * .3); }, { passive: true });
 }
@@ -424,8 +427,11 @@ function initBrief(){
   if (!form) return;
   const q = new URLSearchParams(location.search.slice(1) + "&" + location.hash.slice(1));   // după #, ca Google să nu vadă câte o adresă de fiecare link
   const ref = q.get("ref"), tip = q.get("tip");
+  const clip = ref && byId(ref);
+  /* „Vreau un video ca ăsta” alege și tipul proiectului, după clip. Ordinea opțiunilor e aceeași în română și engleză. */
+  if (clip && form.tip) form.tip.selectedIndex = clip.tip ?? (clip.wide ? 2 : { evenimente: 3, clinici: 4, auto: 5, horeca: 6 }[clip.cats[0]] || 1);
   if (tip && form.tip){ [...form.tip.options].forEach(o => { if (o.value === tip) form.tip.value = tip; }); }
-  if (ref && byId(ref) && form.ref){ form.ref.value = tr(byId(ref).title); form.ref.closest("label").hidden = false; }
+  if (clip && form.ref){ form.ref.value = tr(clip.title); form.ref.closest("label").hidden = false; }
   const compose = () => {
     const f = form.elements, lines = [T.hello, ""];
     const add = (k, v) => { if (v && v.trim()) lines.push(`${k}: ${v.trim()}`); };
@@ -487,5 +493,5 @@ document.querySelectorAll("[data-portfolio]").forEach(g => {
                      limit: g.dataset.limit ? +g.dataset.limit : 0 });
 });
 
-window.Magy = { openVideo, VIDEOS, REEL, CONFIG, launch: url => { location.href = url; } };
+window.Magy = { openVideo, byId, VIDEOS, REEL, SHOW, CONFIG, launch: url => { location.href = url; } };
 })();

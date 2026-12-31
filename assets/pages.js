@@ -3,7 +3,7 @@
 const M = window.Magy; if (!M) return;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, EN = document.documentElement.lang === "en";
-const byId = id => M.VIDEOS.find(v => v.slug === id);
+const byId = M.byId;
 
 /* montajul din spate: poza stă pe loc până pornește clipul, iar clipul merge doar cât e pe ecran */
 if (!calm) $$(".pic[data-src]").forEach(pic => {

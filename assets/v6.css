@@ -43,6 +43,10 @@ html.immersed .home .wa{opacity:0;visibility:hidden}
 .intro h1{font-weight:600;font-size:clamp(32px,3.3vw,60px);line-height:1.04;letter-spacing:-.035em;word-spacing:.06em;margin-bottom:12px;text-wrap:balance}
 @media(orientation:landscape){html[lang=en] .intro h1{max-width:8em}}   /* titlul și butoanele englezești sunt mai lungi și ar atinge camera, respectiv WhatsApp-ul */
 @media(max-width:560px){html[lang=en] .intro .btn{padding-inline:15px}}
+@media(max-width:374px){.intro .btn,html[lang=en] .intro .btn{padding-inline:12px}}      /* telefoane înguste: butoanele nu ating WhatsApp-ul */
+@media(max-width:340px),(orientation:landscape) and (max-height:480px){html:has(.topbar:not(.scrolled)) .home .wa{opacity:0;visibility:hidden}}
+@media(orientation:portrait){.intro{right:var(--pad)}.intro h1{font-size:clamp(20px,8.6vw,32px)}html[lang=en] .intro h1{font-size:clamp(20px,7.3vw,32px)}      /* titlul pe un singur rând: camerei îi rămâne mai mult loc */
+  @media(min-width:700px){.intro h1,html[lang=en] .intro h1{font-size:clamp(40px,5.4vw,60px)}.intro p,.says p{font-size:clamp(20px,2.4vw,27px)}}}
 .intro p,.says p{font-size:clamp(18px,1.55vw,24px);line-height:1.38;letter-spacing:-.012em;color:#d2d2d7;max-width:34ch;text-wrap:balance}
 .intro .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .says{display:none}
@@ -62,11 +66,13 @@ html.motion{scroll-behavior:auto}
   .stage{background:radial-gradient(130% 46% at 50% 52%,#17181b 0%,#08080a 55%,#000 88%)}
   .intro p,.says p{max-width:none;right:var(--pad)}
 }
+@media(orientation:landscape) and (max-height:480px){.says p{max-width:25ch;font-size:16px}}
 /* fără mișcare: titlul cu poza camerei pe primul ecran, showreelul dedesubt */
 html:not(.motion) .stage{padding-top:100vh;padding-top:100svh}
 html:not(.motion) .rig-still{height:100vh;height:100svh}
 html:not(.motion) .intro{bottom:auto;top:100vh;top:100svh;transform:translateY(calc(-100% - clamp(34px,7vh,76px)))}
 html:not(.motion) .reel-end{bottom:24px}
+@media(orientation:portrait){html:not(.motion) .rig-still{top:44px;height:calc(100vh - 220px - clamp(34px,7vh,76px));height:calc(100svh - 220px - clamp(34px,7vh,76px));object-position:50% 50%}}      /* poza camerei stă între meniu și titlu */
 
 /* ---------- 2. clienții ---------- */
 .clients6{padding-top:clamp(110px,19vh,220px);position:relative}
@@ -165,8 +171,8 @@ html:not(.motion) .reel-end{bottom:24px}
 .sweep{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(6px,.7vw,12px);width:min(100%,calc(66svh*9/16*5));cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .sw{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:16px;background:var(--card)}
 .sw>*,.sw .g>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
-.sw .g{overflow:hidden;transform:translateX(-50%);will-change:transform}
-.sw .g>*{transform:translateX(50%);will-change:transform}
+.sw .g{overflow:hidden;transform:translateX(50%);will-change:transform}
+.sw .g>*{transform:translateX(-50%);will-change:transform}
 .sw>.pairvid{inset:0 auto auto 0;width:2px;height:2px;opacity:.01}
 .sweepline{position:absolute;top:-14px;bottom:-14px;left:0;width:2px;margin-left:-1px;background:#fff;z-index:3;will-change:transform}
 .sweepline span{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px;border-radius:50%;background:#fff}
@@ -261,7 +267,33 @@ html.in3d .home .wa{opacity:0;visibility:hidden}
 @media(hover:hover) and (min-width:821px){.offer a.on h3{translate:.12em 0}.offer a:not(.on) p{opacity:0}}
 @media(max-aspect-ratio:1/1){.offer-bg .pic:not(.wide) img,.offer-bg .pic:not(.wide) video{width:300%;left:-100%;max-width:none}
   @media(max-width:700px){.offer-bg .pic:not(.wide) img,.offer-bg .pic:not(.wide) video{width:100%;left:0}}}
-@media(max-width:820px){.offer a{grid-template-columns:1fr;gap:6px}}
+/* săgeata din capătul rândului: arată că fiecare serviciu se deschide */
+.offer a::after{content:"";position:absolute;right:0;top:50%;width:clamp(20px,1.9vw,30px);aspect-ratio:1;translate:0 -50%;background:#fff;opacity:.5;transition:opacity .35s,translate .6s var(--ease);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l5 5-5 5'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l5 5-5 5'/%3E%3C/svg%3E") center/contain no-repeat}
+.offer a.on::after{opacity:1}
+@media(hover:hover){.offer a:hover::after{translate:5px -50%}}
+@media(max-width:820px){.offer a{grid-template-columns:1fr;gap:6px;padding-right:44px}}
+
+/* ---------- 7b. omul din spatele camerei ---------- */
+.om{position:relative;margin-top:clamp(110px,19vh,220px);background:#000}
+.om .pic{position:relative;overflow:hidden;height:min(125vw,72vh);height:min(125vw,72svh)}
+.om .pic img,.om .pic video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.om .pic video{opacity:0}.om .pic video.on{opacity:1}
+.om .pic::after{content:"";position:absolute;inset:auto -2px -2px;height:34%;background:linear-gradient(to top,#000 5%,rgba(0,0,0,.55) 42%,rgba(0,0,0,0))}
+.om-txt{position:relative;padding:4px var(--pad) 0}
+.om-txt h2{font-size:clamp(36px,min(9.8vw,5.6vh),68px);max-width:11em}
+.om-txt p{color:#d2d2d7;font-size:clamp(18px,1.55vw,24px);line-height:1.42;letter-spacing:-.012em;max-width:34ch;margin:16px 0 26px;text-wrap:pretty}
+@media(min-aspect-ratio:1/1){                                                           /* ecran lat: cadrul ține tot ecranul, iar textul stă pe câmpul gol din dreapta */
+  .om{height:100vh;height:100svh}
+  .om .pic{position:absolute;inset:0;height:auto}
+  .om .pic img,.om .pic video{object-position:50% 42%}
+  .om .pic::after{inset:0;height:auto;background:radial-gradient(64% 94% at 82% 104%,rgba(0,0,0,.9),rgba(0,0,0,.76) 46%,rgba(0,0,0,.42) 72%,rgba(0,0,0,0))}
+  .om-txt{position:absolute;left:52%;right:var(--pad);bottom:clamp(30px,8vh,88px);padding:0}.om-txt h2{font-size:clamp(30px,min(4.8vw,9vh),84px)}
+  @media(min-aspect-ratio:37/20){.om-txt{left:58%}}
+  @media(min-aspect-ratio:2/1){.om .pic img,.om .pic video{object-position:50% 14%}}      /* ferestre foarte late: rămân capul și camera, nu pantofii */
+  @media(max-height:480px){.om-txt{left:58%}.om-txt p{font-size:16px;margin:10px 0 16px}.om .pic img,.om .pic video{object-position:50% 0}}
+}
 
 /* ---------- 8. finalul: prin obiectiv ---------- */
 .final{margin-top:clamp(110px,19vh,220px)}
@@ -313,7 +345,7 @@ html.in3d .home .wa{opacity:0;visibility:hidden}
 
 /* ---------- prima pagină, mai scurtă: aceleași scene și aceleași treceri, parcurse pe mai puțin scroll (fără clasa .scurt revin înălțimile de mai sus) ---------- */
 .scurt .s6,.scurt .clients6{padding-top:clamp(84px,13vh,150px)}
-.scurt #servicii,.scurt .final{margin-top:clamp(84px,13vh,150px)}
+.scurt #servicii,.scurt .om,.scurt .final{margin-top:clamp(84px,13vh,150px)}
 .scurt .d3{margin-top:clamp(70px,11vh,130px)}
 .scurt.home .faq{padding-top:clamp(84px,13vh,150px)}
 .scurt .cine{height:calc(100vh + var(--n)*58vh);height:calc(100svh + var(--n)*58svh)}
